@@ -1,0 +1,487 @@
+# ============================================================
+#  ⚔ KingdomToernooi - de schatkamers van het Rijk
+#
+#  Elke tier heeft:
+#    rolls:   hoeveel items er in een kist komen (min/max)
+#    items:   lijst met mogelijke items
+#
+#  Per item:
+#    material      Minecraft-materiaal (verplicht)
+#    weight        kans ten opzichte van de andere items in deze tier
+#    amount        vast getal of {min, max}
+#    name / lore   MiniMessage, mag <primary>/<accent>/<parchment> gebruiken
+#    enchantments  lijst met {type, level, chance}; chance = kans (0..1) dat hij erop komt
+#    potion        {color, effects: [{type, duration (sec), amplifier (0 = niveau I)}]}
+#    damage        aantal al gebruikte duurzaamheidspunten (bijv. een bijna lege vuurslag)
+#
+#  Tiers: tier1 (gewone kisten), tier2 (betere kisten), schatkamer (De Schatkamer
+#  in het midden), gastmaal (Het Koninklijk Gastmaal), gelukskist (uit een gelukskist)
+#  en airdrop (de kist die tijdens de strijd uit de lucht valt).
+# ============================================================
+
+tiers:
+
+  # ---------------------------------------------------------- tier1
+  tier1:
+    rolls: { min: 3, max: 5 }
+    items:
+      - special: rookbom
+        weight: 1
+      - special: geluksblok
+        weight: 1
+      - material: WOODEN_SWORD
+        weight: 10
+        name: "<parchment>Oefenzwaard van de Schildknaap"
+        lore: ["<gray>Menig ridder begon met dit hout."]
+      - material: STONE_SWORD
+        weight: 6
+        name: "<parchment>Zwaard van de Wachter"
+        lore: ["<gray>Gesmeed in de kazerne aan de stadspoort."]
+      - material: STONE_AXE
+        weight: 6
+        name: "<parchment>Houthakkersbijl"
+        lore: ["<gray>Klieft hout, en ook schilden."]
+      - material: BOW
+        weight: 4
+        name: "<parchment>Boog van de Jager"
+        lore: ["<gray>Van taxushout uit de koninklijke bossen."]
+      - material: ARROW
+        weight: 8
+        amount: { min: 3, max: 8 }
+        name: "<parchment>Jachtpijlen"
+      - material: LEATHER_HELMET
+        weight: 6
+        name: "<parchment>Leren Kap"
+      - material: LEATHER_CHESTPLATE
+        weight: 5
+        name: "<parchment>Leren Wambuis"
+      - material: LEATHER_LEGGINGS
+        weight: 5
+        name: "<parchment>Leren Beenkappen"
+      - material: LEATHER_BOOTS
+        weight: 6
+        name: "<parchment>Leren Laarzen"
+      - material: CHAINMAIL_BOOTS
+        weight: 2
+        name: "<parchment>Maliënlaarzen"
+      - material: BREAD
+        weight: 12
+        amount: { min: 1, max: 3 }
+        name: "<parchment>Roggebrood"
+        lore: ["<gray>Vers uit de kasteelbakkerij."]
+      - material: APPLE
+        weight: 12
+        amount: { min: 1, max: 3 }
+        name: "<parchment>Appel uit de Kasteeltuin"
+      - material: BAKED_POTATO
+        weight: 8
+        amount: { min: 1, max: 3 }
+        name: "<parchment>Gepofte Aardappel"
+      - material: COOKED_CHICKEN
+        weight: 6
+        amount: { min: 1, max: 2 }
+        name: "<parchment>Gebraden Kip"
+      - material: STICK
+        weight: 6
+        amount: { min: 1, max: 3 }
+        name: "<parchment>Stok"
+      - material: FEATHER
+        weight: 6
+        amount: { min: 1, max: 4 }
+        name: "<parchment>Ganzenveer"
+      - material: FLINT
+        weight: 6
+        amount: { min: 1, max: 3 }
+        name: "<parchment>Vuursteen"
+      - material: COBWEB
+        weight: 3
+        amount: { min: 1, max: 2 }
+        name: "<parchment>Spinnenweb"
+        lore: ["<gray>Uit de kelders van het kasteel."]
+      - material: POTION
+        weight: 3
+        name: "<primary>Elixer der Snelheid"
+        lore: ["<gray>Gebrouwen door de hofalchemist.", "<gray>Je voeten worden licht als veren."]
+        potion:
+          color: "#7CAFC6"
+          effects:
+            - { type: speed, duration: 30, amplifier: 0 }
+      - material: POTION
+        weight: 2
+        name: "<primary>Elixer van de Nachtwacht"
+        lore: ["<gray>Wie dit drinkt, ziet in het donker."]
+        potion:
+          color: "#1F1FA1"
+          effects:
+            - { type: night_vision, duration: 120, amplifier: 0 }
+
+  # ---------------------------------------------------------- tier2
+  tier2:
+    rolls: { min: 4, max: 6 }
+    items:
+      - special: springlaarzen
+        weight: 1
+      - special: rookbom
+        weight: 2
+      - special: enterhaak
+        weight: 1
+      - special: geluksblok
+        weight: 2
+      - special: hoorn
+        weight: 1
+      - material: STONE_SWORD
+        weight: 8
+        name: "<parchment>Zwaard van de Wachter"
+        lore: ["<gray>Gesmeed in de kazerne aan de stadspoort."]
+      - material: IRON_SWORD
+        weight: 2
+        name: "<primary>Ridderzwaard"
+        lore: ["<gray>Gedragen door de ridders van de Tafel."]
+      - material: IRON_AXE
+        weight: 2
+        name: "<primary>Strijdbijl van de Noordman"
+        lore: ["<gray>Zwaar, traag en meedogenloos."]
+      - material: BOW
+        weight: 5
+        name: "<parchment>Boog van de Jager"
+        lore: ["<gray>Van taxushout uit de koninklijke bossen."]
+      - material: CROSSBOW
+        weight: 3
+        name: "<parchment>Kruisboog van de Kantelen"
+        lore: ["<gray>Verdedigde ooit de muren van het Rijk."]
+      - material: ARROW
+        weight: 8
+        amount: { min: 4, max: 10 }
+        name: "<parchment>Jachtpijlen"
+      - material: SHIELD
+        weight: 4
+        name: "<parchment>Schild van het Rijk"
+        lore: ["<gray>Het wapen van de Koning, gebutst en trouw."]
+      - material: CHAINMAIL_HELMET
+        weight: 5
+        name: "<parchment>Maliënkap"
+      - material: CHAINMAIL_CHESTPLATE
+        weight: 4
+        name: "<parchment>Maliënkolder"
+        lore: ["<gray>Duizend ringen, met de hand gesmeed."]
+      - material: CHAINMAIL_LEGGINGS
+        weight: 4
+        name: "<parchment>Maliënbroek"
+      - material: CHAINMAIL_BOOTS
+        weight: 5
+        name: "<parchment>Maliënlaarzen"
+      - material: IRON_HELMET
+        weight: 2
+        name: "<primary>Helm van de Garde"
+      - material: IRON_BOOTS
+        weight: 2
+        name: "<primary>Laarzen van de Garde"
+      - material: COOKED_BEEF
+        weight: 10
+        amount: { min: 1, max: 3 }
+        name: "<parchment>Gebraden Ossenvlees"
+        lore: ["<gray>Van het spit in de grote zaal."]
+      - material: COOKED_PORKCHOP
+        weight: 8
+        amount: { min: 1, max: 3 }
+        name: "<parchment>Gebraden Varkensvlees"
+      - material: BREAD
+        weight: 8
+        amount: { min: 2, max: 4 }
+        name: "<parchment>Roggebrood"
+        lore: ["<gray>Vers uit de kasteelbakkerij."]
+      - material: IRON_INGOT
+        weight: 4
+        amount: { min: 1, max: 2 }
+        name: "<parchment>IJzeren Staaf"
+      - material: FLINT_AND_STEEL
+        weight: 3
+        damage: 60
+        name: "<parchment>Vuurslag"
+        lore: ["<gray>Nog maar een paar vonken over."]
+      - material: TNT
+        weight: 1
+        name: "<accent>Buskruitvat"
+        lore: ["<gray>Ontsteekt zodra je het neerzet."]
+      - material: POTION
+        weight: 3
+        name: "<primary>Elixer van Herstel"
+        lore: ["<gray>Sluit wonden in een oogwenk."]
+        potion:
+          color: "#F82423"
+          effects:
+            - { type: instant_health, duration: 1, amplifier: 0 }
+      - material: POTION
+        weight: 3
+        name: "<primary>Elixer der Snelheid"
+        lore: ["<gray>Gebrouwen door de hofalchemist.", "<gray>Je voeten worden licht als veren."]
+        potion:
+          color: "#7CAFC6"
+          effects:
+            - { type: speed, duration: 45, amplifier: 0 }
+      - material: POTION
+        weight: 2
+        name: "<primary>Drank van de Vuurvreter"
+        lore: ["<gray>Uit de keukens van de draak, zegt men."]
+        potion:
+          color: "#E49A3A"
+          effects:
+            - { type: fire_resistance, duration: 60, amplifier: 0 }
+      - material: SPLASH_POTION
+        weight: 2
+        name: "<accent>Gif van de Sluipmoordenaar"
+        lore: ["<gray>Gooi het naar je vijand."]
+        potion:
+          color: "#4E9331"
+          effects:
+            - { type: poison, duration: 6, amplifier: 0 }
+
+  # ---------------------------------------------------------- schatkamer
+  schatkamer:
+    rolls: { min: 5, max: 7 }
+    items:
+      - special: springlaarzen
+        weight: 2
+      - special: enterhaak
+        weight: 1
+      - special: hoorn
+        weight: 1
+      - material: IRON_SWORD
+        weight: 6
+        name: "<primary>Ridderzwaard"
+        lore: ["<gray>Gedragen door de ridders van de Tafel."]
+        enchantments:
+          - { type: sharpness, level: 1, chance: 0.25 }
+      - material: IRON_AXE
+        weight: 4
+        name: "<primary>Strijdbijl van de Noordman"
+        lore: ["<gray>Zwaar, traag en meedogenloos."]
+      - material: BOW
+        weight: 5
+        name: "<primary>Boog van de Koninklijke Schutters"
+        lore: ["<gray>Pijlen vliegen er verder dan de stadsmuur."]
+        enchantments:
+          - { type: power, level: 1, chance: 0.4 }
+      - material: CROSSBOW
+        weight: 3
+        name: "<parchment>Kruisboog van de Kantelen"
+        lore: ["<gray>Verdedigde ooit de muren van het Rijk."]
+      - material: ARROW
+        weight: 8
+        amount: { min: 6, max: 12 }
+        name: "<parchment>Jachtpijlen"
+      - material: SHIELD
+        weight: 5
+        name: "<parchment>Schild van het Rijk"
+        lore: ["<gray>Het wapen van de Koning, gebutst en trouw."]
+      - material: CHAINMAIL_CHESTPLATE
+        weight: 6
+        name: "<parchment>Maliënkolder"
+        lore: ["<gray>Duizend ringen, met de hand gesmeed."]
+        enchantments:
+          - { type: protection, level: 1, chance: 0.25 }
+      - material: CHAINMAIL_LEGGINGS
+        weight: 6
+        name: "<parchment>Maliënbroek"
+      - material: IRON_HELMET
+        weight: 4
+        name: "<primary>Helm van de Garde"
+      - material: IRON_CHESTPLATE
+        weight: 3
+        name: "<primary>Borstharnas van de Garde"
+        lore: ["<gray>Draagt het wapen van het Rijk op de borst."]
+      - material: IRON_LEGGINGS
+        weight: 3
+        name: "<primary>Beenstukken van de Garde"
+      - material: IRON_BOOTS
+        weight: 4
+        name: "<primary>Laarzen van de Garde"
+      - material: IRON_HELMET
+        weight: 1
+        name: "<aqua>Helm van de Koningswacht"
+        lore: ["<gray>Slechts weinigen hebben hem gedragen."]
+        enchantments:
+          - { type: protection, level: 1, chance: 1.0 }
+      - material: COOKED_BEEF
+        weight: 8
+        amount: { min: 2, max: 4 }
+        name: "<parchment>Gebraden Ossenvlees"
+        lore: ["<gray>Van het spit in de grote zaal."]
+      - material: GOLDEN_APPLE
+        weight: 2
+        name: "<primary>Gouden Appel van de Hofmeester"
+        lore: ["<gray>Een gunst van de Koning zelf."]
+      - material: POTION
+        weight: 4
+        name: "<primary>Elixer van Herstel"
+        lore: ["<gray>Sluit wonden in een oogwenk."]
+        potion:
+          color: "#F82423"
+          effects:
+            - { type: instant_health, duration: 1, amplifier: 0 }
+      - material: POTION
+        weight: 3
+        name: "<primary>Elixer der Regeneratie"
+        lore: ["<gray>Het bloed van een trol, verdund met wijn."]
+        potion:
+          color: "#CD5CAB"
+          effects:
+            - { type: regeneration, duration: 15, amplifier: 0 }
+
+  # ---------------------------------------------------------- gelukskist
+  # Wat er uit een gelukskist komt bij de uitkomst 'loot'
+  gelukskist:
+    rolls: { min: 2, max: 3 }
+    items:
+      - material: IRON_SWORD
+        weight: 3
+        name: "<primary>Zwaard uit de Gelukskist"
+      - material: IRON_CHESTPLATE
+        weight: 2
+        name: "<primary>Borstharnas uit de Gelukskist"
+      - material: GOLDEN_APPLE
+        weight: 3
+        name: "<primary>Gouden Appel"
+      - material: ARROW
+        weight: 3
+        amount: { min: 4, max: 10 }
+        name: "<parchment>Pijlen"
+      - material: COOKED_BEEF
+        weight: 4
+        amount: { min: 2, max: 4 }
+        name: "<parchment>Gebraden Ossenvlees"
+      - special: rookbom
+        weight: 2
+
+  # ---------------------------------------------------------- airdrop
+  # De kist die tijdens de strijd uit de lucht valt
+  airdrop:
+    rolls: { min: 4, max: 6 }
+    items:
+      - special: springlaarzen
+        weight: 2
+      - special: enterhaak
+        weight: 2
+      - special: hoorn
+        weight: 1
+      - material: IRON_SWORD
+        weight: 4
+        name: "<primary>Zwaard uit de Lucht"
+        enchantments:
+          - { type: sharpness, level: 1, chance: 0.7 }
+      - material: IRON_HELMET
+        weight: 3
+        name: "<primary>Helm van de Bevoorrading"
+      - material: IRON_BOOTS
+        weight: 3
+        name: "<primary>Laarzen van de Bevoorrading"
+      - material: IRON_CHESTPLATE
+        weight: 2
+        name: "<primary>Borstharnas van de Bevoorrading"
+        enchantments:
+          - { type: protection, level: 1, chance: 0.5 }
+      - material: BOW
+        weight: 3
+        name: "<primary>Boog van de Bevoorrading"
+        enchantments:
+          - { type: power, level: 1, chance: 0.6 }
+      - material: ARROW
+        weight: 4
+        amount: { min: 6, max: 12 }
+        name: "<parchment>Pijlen"
+      - material: GOLDEN_APPLE
+        weight: 4
+        amount: { min: 1, max: 2 }
+        name: "<primary>Gouden Appel"
+      - material: COOKED_BEEF
+        weight: 4
+        amount: { min: 3, max: 5 }
+        name: "<parchment>Gebraden Ossenvlees"
+      - material: POTION
+        weight: 3
+        name: "<primary>Elixer van Herstel"
+        potion:
+          color: "#F82423"
+          effects:
+            - { type: instant_health, duration: 1, amplifier: 1 }
+
+  # ---------------------------------------------------------- gastmaal
+  gastmaal:
+    rolls: { min: 4, max: 6 }
+    items:
+      - special: geluksblok
+        weight: 2
+      - special: springlaarzen
+        weight: 1
+      - material: IRON_SWORD
+        weight: 6
+        name: "<primary>Zwaard van de Hofridder"
+        lore: ["<gray>Geschonken aan wie aanschuift aan 's Konings tafel."]
+        enchantments:
+          - { type: sharpness, level: 1, chance: 0.6 }
+      - material: BOW
+        weight: 4
+        name: "<primary>Boog van de Koninklijke Schutters"
+        lore: ["<gray>Pijlen vliegen er verder dan de stadsmuur."]
+        enchantments:
+          - { type: power, level: 2, chance: 0.5 }
+      - material: ARROW
+        weight: 6
+        amount: { min: 8, max: 16 }
+        name: "<parchment>Jachtpijlen"
+      - material: IRON_CHESTPLATE
+        weight: 5
+        name: "<primary>Borstharnas van de Garde"
+        lore: ["<gray>Draagt het wapen van het Rijk op de borst."]
+      - material: IRON_LEGGINGS
+        weight: 5
+        name: "<primary>Beenstukken van de Garde"
+      - material: IRON_CHESTPLATE
+        weight: 1
+        name: "<aqua>Harnas van de Koningswacht"
+        lore: ["<gray>Het kostbaarste harnas van het Rijk."]
+        enchantments:
+          - { type: protection, level: 1, chance: 1.0 }
+      - material: IRON_SWORD
+        weight: 1
+        name: "<aqua>Zwaard van de Kroonprins"
+        lore: ["<gray>Een zwaard dat een koninkrijk waard is."]
+        enchantments:
+          - { type: sharpness, level: 2, chance: 1.0 }
+      - material: GOLDEN_APPLE
+        weight: 6
+        amount: { min: 1, max: 2 }
+        name: "<primary>Gouden Appel van de Hofmeester"
+        lore: ["<gray>Een gunst van de Koning zelf."]
+      - material: COOKED_BEEF
+        weight: 8
+        amount: { min: 3, max: 6 }
+        name: "<parchment>Gebraden Ossenvlees"
+        lore: ["<gray>Van het spit in de grote zaal."]
+      - material: MUSHROOM_STEW
+        weight: 5
+        name: "<parchment>Paddenstoelensoep van de Kok"
+      - material: POTION
+        weight: 5
+        name: "<primary>Elixer van Herstel"
+        lore: ["<gray>Sluit wonden in een oogwenk."]
+        potion:
+          color: "#F82423"
+          effects:
+            - { type: instant_health, duration: 1, amplifier: 1 }
+      - material: POTION
+        weight: 3
+        name: "<primary>Drank van de Sterke Arm"
+        lore: ["<gray>De smid zweert erbij."]
+        potion:
+          color: "#932423"
+          effects:
+            - { type: strength, duration: 20, amplifier: 0 }
+      - material: POTION
+        weight: 3
+        name: "<primary>Elixer der Sprongkracht"
+        lore: ["<gray>Spring over de kantelen."]
+        potion:
+          color: "#22FF4C"
+          effects:
+            - { type: jump_boost, duration: 45, amplifier: 0 }

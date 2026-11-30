@@ -1,0 +1,33 @@
+name: KingdomToernooi
+version: '${version}'
+main: nl.kingdomserver.hungergames.KingdomToernooiPlugin
+api-version: '1.21.4'
+description: Het Toernooi van de Kroon - de Hunger Games van KingdomServer
+website: play.thekingdomserver.nl
+authors: [KingdomServer]
+softdepend: [PlaceholderAPI, Vault, LuckPerms]
+libraries:
+  - org.xerial:sqlite-jdbc:3.47.1.0
+  - com.mysql:mysql-connector-j:9.1.0
+
+permissions:
+  kingdomtoernooi.play:
+    description: Deelnemen aan het Toernooi van de Kroon
+    default: true
+  kingdomtoernooi.admin:
+    description: Arena's beheren en toernooien besturen
+    default: op
+    children:
+      kingdomtoernooi.play: true
+      kingdomtoernooi.staff: true
+      kingdomtoernooi.bypass: true
+      kingdomtoernooi.builder: true
+  kingdomtoernooi.staff:
+    description: Staff-status (witte naamkleur in chat, tab en boven het hoofd)
+    default: op
+  kingdomtoernooi.builder:
+    description: Mag /buildermode gebruiken om buiten toernooien te bouwen en breken
+    default: op
+  kingdomtoernooi.bypass:
+    description: Negeert de command-whitelist tijdens een toernooi
+    default: op

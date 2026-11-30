@@ -1,0 +1,112 @@
+# ============================================================
+#  ⚔ KingdomToernooi - Prefixen & Chatkleuren
+#
+#  Beheert chat- en tab-opmaak, LuckPerms-integratie,
+#  optionele koopbare prefixen (/prefix) en chatkleuren (/chatkleur).
+#  Spelernamen zijn standaard lichtgrijs (<gray>), staff wit (<white>).
+#  Na aanpassen: /toernooi reload
+# ============================================================
+
+chat:
+  enabled: true
+  luckperms-prefix: true
+  kingdom-prefix: true
+  custom-prefix: true
+  # Kingdom staat altijd vóór de LuckPerms- en winkel-prefix
+  format: "<kingdom_prefix><lp_prefix><custom_prefix><name><gray>: <message>"
+  kingdom-format: "<kingdom> "
+  # Standaard chatkleur als een speler geen andere chatkleur heeft gekocht/aangezet
+  default-color: "<gray>"
+
+tab:
+  prefixes-enabled: true
+  luckperms-prefix: true
+  kingdom-prefix: true
+  custom-prefix: true
+  kingdom-format: "<kingdom> "
+
+# Optionele prefixen te koop in de Lobby Winkel (/prefix of /shop) met Coins
+prefixes:
+  strijder:
+    name: "<#C0C0C0>[Strijder]"
+    display: "<dark_gray>[<#C0C0C0>Strijder<dark_gray>] "
+    icon: IRON_SWORD
+    price: 200
+  ridder:
+    name: "<#4A6FA5>[Ridder]"
+    display: "<dark_gray>[<#4A6FA5>Ridder<dark_gray>] "
+    icon: SHIELD
+    price: 300
+  schaduw:
+    name: "<#7F7F7F>[Schaduw]"
+    display: "<dark_gray>[<#7F7F7F>Schaduw<dark_gray>] "
+    icon: COAL
+    price: 350
+  vuurheer:
+    name: "<#E67E22>[Vuurheer]"
+    display: "<dark_gray>[<#E67E22>Vuurheer<dark_gray>] "
+    icon: BLAZE_POWDER
+    price: 450
+  koning:
+    name: "<#D4A017><bold>[Koning]</bold>"
+    display: "<dark_gray>[<#D4A017><bold>Koning</bold><dark_gray>] "
+    icon: GOLDEN_HELMET
+    price: 750
+  legende:
+    name: "<gradient:#D4A017:#FF5555><bold>[Legende]</bold></gradient>"
+    display: "<dark_gray>[<gradient:#D4A017:#FF5555><bold>Legende</bold></gradient><dark_gray>] "
+    icon: NETHER_STAR
+    price: 1000
+
+# Chatkleuren te koop in de Lobby Winkel (/chatkleur of /shop) met Coins
+chat-colors:
+  wit:
+    name: "<white>Wit"
+    tag: "<white>"
+    icon: WHITE_DYE
+    price: 100
+  goud:
+    name: "<#D4A017>Goud"
+    tag: "<#D4A017>"
+    icon: GOLD_INGOT
+    price: 150
+  rood:
+    name: "<#E74C3C>Karmijnrood"
+    tag: "<#E74C3C>"
+    icon: RED_DYE
+    price: 150
+  aqua:
+    name: "<#00CED1>Aqua"
+    tag: "<#00CED1>"
+    icon: LIGHT_BLUE_DYE
+    price: 150
+  groen:
+    name: "<#2ECC71>Smaragdgroen"
+    tag: "<#2ECC71>"
+    icon: EMERALD
+    price: 150
+  geel:
+    name: "<#F1C40F>Zonnegeel"
+    tag: "<#F1C40F>"
+    icon: YELLOW_DYE
+    price: 120
+  paars:
+    name: "<#9B59B6>Koningspaars"
+    tag: "<#9B59B6>"
+    icon: PURPLE_DYE
+    price: 200
+  roze:
+    name: "<#FF69B4>Roze"
+    tag: "<#FF69B4>"
+    icon: PINK_DYE
+    price: 200
+  oranje:
+    name: "<#E67E22>Vuuroranje"
+    tag: "<#E67E22>"
+    icon: ORANGE_DYE
+    price: 150
+  regenboog:
+    name: "<rainbow>Regenboog</rainbow>"
+    tag: "<rainbow>"
+    icon: NETHER_STAR
+    price: 500

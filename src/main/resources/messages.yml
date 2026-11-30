@@ -1,0 +1,981 @@
+# ============================================================
+#  ⚔ KingdomToernooi - berichten
+#
+#  Formaat: MiniMessage (https://docs.advntr.dev/minimessage/format.html)
+#  Huisstijl-tags die je overal kunt gebruiken:
+#    <primary>, <accent>, <parchment>  - kleuren uit 'theme'
+#    <prefix>                          - de chat-prefix
+#    <ip>                              - het server-IP uit config.yml
+#  Een bericht leeg maken ("") schakelt het uit.
+# ============================================================
+
+theme:
+  primary: "#D4A017"
+  accent: "#8B0000"
+  parchment: "#F1E3C6"
+  prefix: "<primary>⚔ <accent>Toernooi</accent> »</primary> "
+
+general:
+  player-only: "<parchment>Dit kan alleen in-game."
+  unknown-arena: "<parchment>Er bestaat geen toernooiveld met de naam <primary><arena></primary>."
+  reloaded: "<parchment>Config herladen. <gray>(<issues> waarschuwingen in de console)"
+  reload-failed: "<red>Het herladen is mislukt. Bekijk de console voor details."
+  internal-error: "<red>Er ging iets mis. Meld het bij de staf."
+  unknown-player: "<parchment>Speler <primary><player></primary> niet gevonden."
+
+help:
+  player:
+    - "<primary><bold>⚔ Het Toernooi van de Kroon ⚔</bold>"
+    - "<primary>/toernooi join <arena></primary> <gray>- Meedoen"
+    - "<primary>/toernooi stem [kaart]</primary> <gray>- Stem op de volgende kaart"
+    - "<primary>/toernooi klasse</primary> <gray>- Kies of koop een klasse (in de Wachtzaal)"
+    - "<primary>/toernooi opties</primary> <gray>- Stem op gamestyle, tijd, weer en meer"
+    - "<primary>/coins [speler]</primary> <gray>- Coins bekijken"
+    - "<primary>/shop</primary> <gray>- Lobby Winkel (chatkleuren, prefixen, arrow trails & meer)"
+    - "<primary>/arrowtrails</primary> <gray>- Kies of koop een pijlspoor"
+    - "<primary>/toernooi punten [speler]</primary> <gray>- Strijdpunten bekijken"
+    - "<primary>/toernooi leave</primary> <gray>- Toernooi verlaten"
+    - "<primary>/toernooi list</primary> <gray>- Alle toernooivelden"
+    - "<primary>/toernooi kingdom [naam]</primary> <gray>- Kies je kingdom"
+    - "<primary>/toernooi kijk</primary> <gray>- Meekijken met spelers die nog leven"
+    - "<primary>/toernooi stats [speler]</primary> <gray>- Statistieken"
+    - "<primary>/toernooi top [wins|kills|deaths|kisten|coins]</primary> <gray>- Ranglijst"
+    - "<primary>/toernooi opdrachten</primary> <gray>- Dagelijkse & wekelijkse opdrachten (+ reroll)"
+    - "<primary>/daily</primary> <gray>- Claim je 7-dagen dagelijkse beloning"
+    - "<primary>/pas</primary> <gray>- Open de gratis Kroonpas (30 tiers)"
+    - "<primary>/level</primary> <gray>- Bekijk jouw level, XP en Prestige"
+    - "<primary>/prestaties</primary> <gray>- Bekijk alle eenmalige prestaties"
+    - "<primary>/mastery</primary> <gray>- Bekijk jouw Kingdom Mastery"
+    - "<primary>/premie <speler> <coins></primary> <gray>- Zet een premie op een vijand"
+    - "<primary>/crate</primary> <gray>- Open een Mystery Crate met een sleutel"
+    - "<primary>/toernooi party</primary> <gray>- Samen met vrienden spelen"
+    - "<primary>/toernooi kingdoms</primary> <gray>- Stand van de kingdoms"
+    - "<primary>/toernooi weekkingdoms</primary> <gray>- Wekelijkse Kingdom Oorlog stand"
+    - "<primary>/toernooi weektoernooi</primary> <gray>- Info en meedoen aan het weektoernooi"
+  admin:
+    - "<accent><bold>⚜ Beheer ⚜</bold>"
+    - "<accent>/toernooi setup <arena> [wereld]</accent> <gray>- Stap voor stap een veld inrichten"
+    - "<accent>/toernooi create <arena> <template></accent> <gray>- Nieuw toernooiveld"
+    - "<accent>/toernooi edit <arena></accent> <gray>- Naar de template-wereld"
+    - "<accent>/toernooi info <arena></accent> <gray>- Gegevens en checklist"
+    - "<accent>/toernooi setlobby | setwaiting <arena></accent>"
+    - "<accent>/toernooi addspawn | removespawn <arena> [nr]</accent>"
+    - "<accent>/toernooi setcenter | adddeathmatch | cleardeathmatch <arena></accent>"
+    - "<accent>/toernooi scanchests <arena> [straal] | settier <arena> <tier></accent>"
+    - "<accent>/toernooi setborder <arena> <grootte> | setplayers <arena> <min> <max></accent>"
+    - "<accent>/toernooi enable | disable | forcestart | stop | delete <arena></accent>"
+    - "<accent>/toernooi gamestyle <arena> <stijl|stemmen></accent> <gray>- Gamestyle vastzetten"
+    - "<accent>/toernooi geefpunten <speler> <aantal> | geefcoins <speler> <aantal> | setcoins <speler> <aantal></accent>"
+    - "<accent>/toernooi geefsleutel <speler> <aantal> | geefbooster <speler> <minuten> | crate zet|weg</accent>"
+    - "<accent>/toernooi special <item></accent>"
+    - "<accent>/toernooi hologram zet <wins|kills|deaths|kisten|punten|coins|kingdoms|weekkingdoms> | weg | lijst</accent>"
+    - "<accent>/toernooi weektoernooi start [stijl] | annuleer</accent>"
+    - "<accent>/toernooi reload</accent>"
+
+join:
+  joined: "<primary><player></primary> <parchment>doet mee. <gray>(<count>/<max>)"
+  welcome-title: "<primary>⚜ De Wachtzaal ⚜"
+  welcome-subtitle: "<parchment>Wachten op meer spelers"
+  already-in-game: "<parchment>Je doet al mee met een toernooi."
+  arena-disabled: "<parchment><primary><arena></primary> is gesloten."
+  arena-full: "<parchment><primary><arena></primary> zit vol."
+  in-progress: "<parchment>Het toernooi in <primary><arena></primary> is al bezig."
+  resetting: "<parchment><primary><arena></primary> wordt gereset. Probeer het zo nog eens."
+  saving-failed: "<red>Je inventory kon niet worden opgeslagen, dus je doet niet mee."
+  pending: "<parchment>Even geduld, je inventory wordt opgeslagen..."
+
+leave:
+  left: "<primary><player></primary> <parchment>is weg. <gray>(<count>/<max>)"
+  you-left: "<parchment>Je hebt het toernooi verlaten en je spullen terug."
+  not-in-game: "<parchment>Je zit niet in een toernooi."
+
+countdown:
+  started: "<parchment>Genoeg spelers! We beginnen over <primary><time></primary>."
+  tick: "<parchment>Start over <primary><time></primary>."
+  accelerated: "<parchment>Vol! We beginnen over <primary><time></primary>."
+  cancelled: "<parchment>Te weinig spelers, het aftellen is gestopt."
+  preparing: "<parchment>De kaart wordt klaargezet..."
+  prepare-failed: "<red>De kaart kon niet worden klaargezet. Laat het de staf weten."
+  forced: "<parchment>De staf start het toernooi over <primary><time></primary>."
+  title: "<primary>⚔ <time> ⚔"
+  subtitle: "<parchment>Maak je klaar"
+
+pregame:
+  teleported: "<parchment>Blijf op je pedestal staan tot de start."
+  title: "<primary>⚜ <time> ⚜"
+  subtitle: "<parchment>Nog even wachten..."
+  left-pedestal: "<accent>Blijf op je pedestal tot de start!"
+  exploded: "<primary><victim></primary> <parchment>stapte te vroeg van zijn pedestal en ontplofte."
+  removed-pending: "<parchment>Je inventory was nog niet opgeslagen, je doet deze ronde niet mee."
+
+start:
+  broadcast: "<primary>Het toernooi is begonnen. Succes!"
+  title: "<primary>⚔ Start ⚔"
+  subtitle: "<parchment>Geen PvP voor <time>"
+  server-broadcast: "<parchment>Er is een toernooi begonnen in <primary><arena></primary> met <primary><count></primary> spelers."
+
+grace:
+  warning: "<parchment>PvP gaat aan over <primary><time></primary>."
+  ended: "<accent>PvP staat aan!"
+  ended-title: "<accent>⚔ PvP aan ⚔"
+  ended-subtitle: "<parchment>Veel succes"
+  no-pvp: "<parchment>PvP staat nog uit."
+
+refill:
+  broadcast: "<primary>Alle kisten zijn bijgevuld!"
+
+feast:
+  announce: "<parchment>Over <primary><time></primary> verschijnt het <primary>Gastmaal</primary> in het midden."
+  spawned: "<primary>Het Gastmaal staat klaar in het midden!"
+  title: "<primary>⚜ Gastmaal ⚜"
+  subtitle: "<parchment>In het midden van de kaart"
+
+border:
+  shrink: "<accent>De border krimpt!</accent> <parchment>Nieuwe grootte: <primary><size></primary> blokken."
+
+deathmatch:
+  announce: "<parchment>Nog <primary><count></primary> spelers over. <accent>Tijd voor het Laatste Duel!"
+  announce-time: "<parchment>De tijd is op. <accent>Tijd voor het Laatste Duel!"
+  title: "<accent>⚔ Het Laatste Duel ⚔"
+  subtitle: "<parchment>Vechten over <time>"
+  fight: "<accent>Vechten!"
+  fight-title: "<accent>⚔ Vecht! ⚔"
+  fight-subtitle: "<parchment>Er kan er maar één winnen"
+  overtime: "<accent>Overtime!</accent> <parchment>De border sluit en iedereen krijgt schade."
+
+format:
+  player-with-kingdom: "<player> <gray>van</gray> <kingdom>"
+
+death:
+  # <remaining> wordt "1 speler" of "3 spelers"; <count> is alleen het getal
+  killed: "<primary><victim></primary> <parchment>is gedood door <primary><killer></primary>. Nog <primary><remaining></primary> over."
+  died: "<primary><victim></primary> <parchment>is dood. Nog <primary><remaining></primary> over."
+  left: "<primary><victim></primary> <parchment>is uitgelogd en ligt eruit. Nog <primary><remaining></primary> over."
+  remaining-one: "1 speler"
+  remaining-many: "<count> spelers"
+  kill-actionbar: "<primary>⚔ Je hebt <victim> gedood"
+  title: "<accent>☠ Dood ☠"
+  subtitle: "<parchment>Je kijkt nu mee"
+  spectator-info: "<parchment>Met het kompas volg je de spelers die nog leven. Weg? <primary>/toernooi leave</primary>"
+  spectator-info-vanilla: "<parchment>Met de cijfertoetsen volg je spelers. Weg? <primary>/toernooi leave</primary>"
+
+end:
+  winner: "<primary><player></primary> <parchment>heeft het toernooi gewonnen!"
+  winner-server: "<primary><player></primary> <parchment>heeft het toernooi gewonnen!"
+  winner-kingdom: "<kingdom> <parchment>heeft gewonnen! Winnaars: <primary><players></primary>"
+  winner-kingdom-server: "<kingdom> <parchment>heeft het toernooi gewonnen!"
+  no-winner: "<parchment>Niemand heeft het overleefd. Geen winnaar deze keer."
+  crown-title: "<primary>⚜ Gewonnen! ⚜"
+  crown-subtitle: "<parchment>Goed gespeeld"
+  loser-title: "<parchment>Afgelopen"
+  loser-subtitle: "<primary><player></primary> <parchment>heeft gewonnen"
+  no-winner-title: "<parchment>Afgelopen"
+  no-winner-subtitle: "<gray>Geen winnaar"
+  returning: "<parchment>Over <primary><time></primary> ga je terug naar de lobby."
+  stopped: "<accent>Het toernooi is gestopt door de staf."
+  shutdown: "<accent>Het toernooi is afgebroken. Je hebt je spullen terug."
+
+crown:
+  item-name: "<primary><bold>Kroon van de winnaar"
+  item-lore:
+    - "<gray>Gedragen door <primary><player></primary>,"
+    - "<gray>Kampioen van het Toernooi van de Kroon."
+
+reward:
+  money: "<parchment>Je krijgt <primary><amount></primary>."
+
+points:
+  earned: "<primary>+<amount> Strijdpunten <gray>(totaal <total>)"
+  balance: "<primary><player></primary> <parchment>heeft <primary><total></primary> Strijdpunten."
+  given: "<parchment><primary><amount></primary> Strijdpunten gegeven aan <primary><player></primary>."
+
+kit:
+  selector-name: "<primary>Kies je klasse"
+  selector-lore:
+    - "<gray>Rechtsklik om een klasse te kiezen of te kopen."
+  menu-title: "Kies je klasse"
+  menu-points: "<primary>Jouw Strijdpunten: <white><total>"
+  menu-selected: "<green>✔ Gekozen"
+  menu-free: "<yellow>Gratis, klik om te kiezen"
+  menu-owned: "<yellow>Gekocht, klik om te kiezen"
+  menu-buy: "<gold>Klik om te kopen voor <price> Strijdpunten"
+  menu-too-expensive: "<red>Kost <price> Strijdpunten <gray>(je hebt er <total>)"
+  chosen: "<parchment>Je speelt als <kit><parchment>."
+  bought: "<parchment>Je hebt <kit> <parchment>gekocht voor <primary><price></primary> Strijdpunten. Je hebt er nog <primary><total></primary>."
+  too-few-points: "<red>Je hebt <price> Strijdpunten nodig, je hebt er <total>."
+  locked: "<parchment>Deze klasse kost <primary><price></primary> Strijdpunten."
+  not-waiting: "<parchment>Een klasse kiezen kan alleen in de Wachtzaal."
+  disabled: "<parchment>Klassen staan uit."
+  given: "<parchment>Je klasse: <kit>"
+  ability-name: "<primary>Vaardigheid: <kit>"
+  ability-lore:
+    - "<gray>Rechtsklik om te gebruiken."
+    - "<gray>Nog <white><uses></white>x."
+  ability-used: "<primary>Vaardigheid gebruikt! <gray>(nog <uses>x)"
+  ability-empty: "<red>Je vaardigheid is op."
+  tracker-name: "<primary>Vijandkompas"
+  tracker-lore:
+    - "<gray>Wijst naar de dichtstbijzijnde vijand."
+  tracker-distance: "<parchment>Dichtstbijzijnde vijand: <primary><distance></primary> blokken"
+  menu-level: "<primary>Niveau <white><level></white>/<max>"
+  menu-next: "<gray>Volgende upgrade:"
+  menu-upgrade: "<gold>Rechtsklik: upgrade voor <price> Strijdpunten"
+  menu-upgrade-too-expensive: "<red>Upgrade kost <price> Strijdpunten <gray>(je hebt er <total>)"
+  menu-maxed: "<green>Helemaal geüpgraded"
+  max-level: "<kit> <parchment>is al helemaal geüpgraded."
+  upgraded: "<kit> <parchment>is nu niveau <primary><level></primary>. Kosten: <primary><price></primary>, je hebt er nog <primary><total></primary>."
+  upgrade-busy: "<parchment>Die upgrade is al gekocht."
+
+options:
+  selector-name: "<primary>Opties stemmen"
+  selector-lore:
+    - "<gray>Rechtsklik om te stemmen op tijd, weer en meer."
+  menu-title: "Stem op de opties"
+  menu-votes: "<gray>Stemmen: <white><votes>"
+  menu-click: "<yellow>Klik om te stemmen"
+  menu-yours: "<green>✔ Jouw stem"
+  voted: "<parchment><category>: je stemt op <primary><choice></primary>."
+  not-waiting: "<parchment>Stemmen kan alleen in de Wachtzaal."
+  disabled: "<parchment>Er valt niets te stemmen."
+  chosen: "<parchment>Deze ronde: <primary><options></primary>"
+  gamestyle:
+    name: "<primary>Gamestyle"
+    normaal: "Normaal"
+    kingdom: "Kingdom (Iron Prot 2-3)"
+    mania: "Mania"
+    empire_vs_kingdom: "Empire vs Random Kingdom"
+  team_mode:
+    name: "<primary>Solo / Duo"
+    solo: "Solo (1 per kingdom)"
+    duo: "Duo (2 per kingdom)"
+  time:
+    name: "<primary>Tijd"
+    dag: "Dag"
+    zonsondergang: "Zonsondergang"
+    nacht: "Nacht"
+  weather:
+    name: "<primary>Weer"
+    helder: "Helder"
+    regen: "Regen"
+  specials:
+    name: "<primary>Speciale items"
+    aan: "Speciale items aan"
+    uit: "Speciale items uit"
+  health:
+    name: "<primary>Levens"
+    normaal: "Normale levens"
+    dubbel: "Dubbele levens"
+  tempo:
+    name: "<primary>Tempo"
+    normaal: "Normaal tempo"
+    snel: "Snel tempo"
+
+special:
+  charges: "<gray>Nog <white><charges></white> keer"
+  unknown: "<parchment>Onbekend speciaal item <primary><item></primary>."
+  koningskanon:
+    name: "<gold><bold>Koningskanon"
+    lore:
+      - "<gray>Eén schot, 8 hartjes schade."
+      - "<gray>Rechtsklik om te vuren (als PvP aan staat)."
+      - "<dark_gray>Er is er maar één per toernooi."
+    found: "<primary><player></primary> <parchment>heeft het <gold>Koningskanon</gold> gevonden! Pas op."
+    fired: "<primary><player></primary> <parchment>heeft het <gold>Koningskanon</gold> afgevuurd!"
+    no-pvp: "<red>Het kanon werkt pas als PvP aan staat."
+    hit: "<gold>Raak! <primary><player></primary> <parchment>krijgt <hearts> hartjes schade."
+    missed: "<gray>Mis..."
+  springlaarzen:
+    name: "<aqua>Springlaarzen"
+    lore:
+      - "<gray>Druk twee keer op spatie om hoog te springen."
+      - "<gray>Geen valschade na een sprong."
+    jumped: "<aqua>Sprong! <gray>(nog <charges>)"
+  geluksblok:
+    name: "<yellow>Geluksblok"
+    lore:
+      - "<gray>Rechtsklik om open te maken."
+      - "<gray>Kan goed uitpakken... of niet."
+  rookbom:
+    name: "<gray>Rookbom"
+    lore:
+      - "<gray>Gooi hem: wie in de rook staat, ziet even niks."
+  enterhaak:
+    name: "<gold>Enterhaak"
+    lore:
+      - "<gray>Gooi de haak en haal in om erheen te vliegen."
+  hoorn:
+    name: "<primary>Hoorn van de Heraut"
+    lore:
+      - "<gray>Blaas erop: alle vijanden lichten op."
+    blown: "<primary><player></primary> <parchment>blaast op de Hoorn. Iedereen is <primary><seconds></primary> seconden zichtbaar!"
+
+lucky:
+  loot: "<green>Geluk! Er vallen spullen uit de kist."
+  special: "<green>Geluk! Een speciaal item."
+  golden-apples: "<green>Twee gouden appels!"
+  heal: "<green>Je bent helemaal genezen en krijgt extra hartjes."
+  chickens: "<yellow>Tok tok."
+  fireworks: "<yellow>Feestje!"
+  lightning: "<red>Bliksem! Pech gehad."
+  poison: "<red>Bah, vergif."
+  zombies: "<red>Zombies!"
+  tnt: "<red>Rennen, TNT!"
+  launch: "<red>Weeeg!"
+  anvil: "<red>Kijk boven je!"
+
+airdrop:
+  incoming: "<primary>Airdrop!</primary> <parchment>Er valt een kist uit de lucht bij <primary><x>, <z></primary>."
+  landed: "<parchment>De airdrop is geland bij <primary><x>, <z></primary>. Volg de lichtstraal."
+  claimed: "<primary><player></primary> <parchment>heeft de airdrop geopend."
+
+stall:
+  warning: "<yellow>Blijf bewegen! Over <seconds> seconden ziet iedereen waar je bent."
+  you: "<red>Je licht op omdat je te lang stilstaat."
+  cleared: "<green>Je beweegt weer, je licht niet meer op."
+  exposed: "<player> <parchment>verstopt zich bij <primary><x>, <z></primary> en licht nu op."
+
+streak:
+  reached: "<player> <parchment>heeft al <primary><count> kills</primary> op rij!"
+  reached-server: "<player> <parchment>heeft <primary><count> kills</primary> in <primary><arena></primary>!"
+  ended: "<player> <parchment>maakte een einde aan de reeks van <victim> <gray>(<count> kills)"
+  title: "<primary><count> kills!"
+  subtitle: "<parchment>Je bent niet te stoppen"
+
+quest:
+  item-name: "<primary>Opdrachten"
+  item-lore:
+    - "<gray>Rechtsklik om je opdrachten te bekijken."
+  menu-title: "Opdrachten"
+  daily-header: "<primary>Dagelijkse opdrachten"
+  weekly-header: "<primary>Wekelijkse opdrachten"
+  reset-in: "<gray>Nieuwe opdrachten over <white><time>"
+  progress: "<gray>Voortgang: <white><value>/<goal></white> <green><bar></green><dark_gray><rest>"
+  reward: "<gray>Beloning: <gold><coins> Coins</gold><gray>, <primary><points> Punten</primary><gray>, <aqua><xp> XP"
+  status-done: "<green>✔ Klaar"
+  status-open: "<yellow>Nog bezig"
+  reroll-hint-free: "<aqua>Rechtsklik: gratis omruilen (1x/dag)"
+  reroll-hint-paid: "<gold>Rechtsklik: omruilen voor <cost> Coins"
+  rerolled: "<parchment>Opdracht omgeruild naar: <quest><parchment>."
+  reroll-none: "<parchment>Er zijn geen andere opdrachten beschikbaar om te ruilen."
+  bonus-daily-name: "<gold><bold>Dagelijkse Alles-Klaar Bonus"
+  bonus-weekly-name: "<light_purple><bold>Wekelijkse Alles-Klaar Bonus"
+  bonus-done: "<green>✔ Alle opdrachten af — bonus ontvangen!"
+  bonus-progress: "<gray>Voltooi alle opdrachten (<white><done>/<total></white>) voor extra bonus!"
+  bonus-earned: "<gold><bold>⚜ BONUS!</bold></gold> <parchment>Alle <type>-opdrachten voltooid! Je ontvangt <gold><coins> Coins</gold>, <primary><points> Punten</primary>, <aqua><xp> XP</aqua><keys>."
+  completed: "<green>Opdracht klaar:</green> <quest> <gold>+<coins> Coins <primary>+<points> Punten <aqua>+<xp> XP"
+  completed-weekly: "<green>Weekopdracht klaar:</green> <quest> <gold>+<coins> Coins <primary>+<points> Punten <aqua>+<xp> XP"
+  disabled: "<parchment>Er zijn nu geen opdrachten."
+
+party:
+  disabled: "<parchment>Party's staan uit."
+  help:
+    - "<primary><bold>Party</bold> <gray>(maximaal <max> spelers)"
+    - "<primary>/toernooi party uitnodigen <speler></primary> <gray>- Iemand uitnodigen"
+    - "<primary>/toernooi party accepteren [speler]</primary> <gray>- Een uitnodiging aannemen"
+    - "<primary>/toernooi party weigeren [speler]</primary> <gray>- Een uitnodiging afslaan"
+    - "<primary>/toernooi party verlaten</primary> <gray>- Uit je party stappen"
+    - "<primary>/toernooi party kick <speler></primary> <gray>- Iemand eruit zetten (alleen leider)"
+    - "<gray>Met je party zit je in hetzelfde kingdom, kun je elkaar niet raken en win je samen."
+  members-header: "<parchment>Jouw party <gray>(<count>/<max>)"
+  member-leader: "<primary>★ <player> <gray>(leider)"
+  member: "<gray>• <white><player>"
+  invite-sent: "<parchment>Uitnodiging gestuurd naar <primary><player></primary>."
+  invite-received: "<primary><player></primary> <parchment>nodigt je uit voor een party. <gray>(<seconds> sec geldig)"
+  button-accept: "<green><bold>[Accepteren]</bold>"
+  button-decline: "<red><bold>[Weigeren]</bold>"
+  invite-self: "<parchment>Je kunt jezelf niet uitnodigen."
+  already-member: "<primary><player></primary> <parchment>zit al in je party."
+  in-other-party: "<primary><player></primary> <parchment>zit al in een andere party."
+  full: "<parchment>De party zit vol <gray>(maximaal <max>)."
+  not-leader: "<parchment>Alleen de leider van de party kan dat."
+  no-invite: "<parchment>Je hebt geen (geldige) uitnodiging."
+  joined: "<primary><player></primary> <parchment>zit nu in de party."
+  already-in-party: "<parchment>Je zit al in een party. Stap er eerst uit met <primary>/toernooi party verlaten</primary>."
+  declined: "<parchment>Uitnodiging geweigerd."
+  declined-by: "<primary><player></primary> <parchment>heeft je uitnodiging geweigerd."
+  not-in-party: "<parchment>Je zit niet in een party."
+  left: "<parchment>Je bent uit de party gestapt."
+  member-left: "<primary><player></primary> <parchment>is uit de party gestapt."
+  not-a-member: "<primary><player></primary> <parchment>zit niet in je party."
+  kicked: "<parchment>Je bent uit de party gezet."
+
+hologram:
+  title-wins: "<primary><bold>Meeste overwinningen</bold>"
+  title-kills: "<accent><bold>Meeste kills</bold>"
+  title-deaths: "<accent><bold>Meeste deaths</bold>"
+  title-kisten: "<primary><bold>Meeste kisten geopend</bold>"
+  title-punten: "<primary><bold>Meeste Strijdpunten</bold>"
+  title-coins: "<gold><bold>Meeste Coins</bold>"
+  title-kingdoms: "<primary><bold>Sterkste kingdoms</bold>"
+  title-weekkingdoms: "<gold><bold>Wekelijkse Kingdom Oorlog</bold>"
+  entry-top: "<primary>#<nr></primary> <white><player></white> <gray>- <primary><value>"
+  entry: "<gray>#<nr> <white><player></white> <gray>- <white><value>"
+  kingdom-entry: "<primary>#<nr></primary> <kingdom> <gray>- <white><wins></white> gewonnen, <white><kills></white> kills"
+  empty: "<gray>Nog niemand"
+  footer: "<dark_gray><ip>"
+  unknown-type: "<parchment>Onbekende ranglijst. Kies uit: <primary><types></primary>."
+  placed: "<parchment>Ranglijst <primary><type></primary> neergezet <gray>(nr <id>)."
+  removed: "<parchment>Ranglijst <primary><type></primary> weggehaald."
+  none-near: "<parchment>Er staat geen ranglijst binnen 6 blokken."
+  list-empty: "<parchment>Er zijn nog geen ranglijsten."
+  list-entry: "<primary>#<id></primary> <white><type></white> <gray>in <world> op <x>, <y>, <z>"
+
+builder:
+  on: "<parchment>Buildermode <green>aan</green>. Je kunt nu bouwen en breken."
+  off: "<parchment>Buildermode <red>uit</red>."
+  denied: "<red>Bouwen en breken staat uit."
+
+vote:
+  selector-name: "<primary>Map Selector"
+  selector-lore:
+    - "<gray>Rechtsklik om op een kaart te stemmen."
+  menu-title: "Stem op een kaart"
+  menu-votes: "<gray>Stemmen: <white><votes>"
+  menu-players: "<gray>Spelers: <white><min>-<max>"
+  menu-click: "<yellow>Klik om te stemmen"
+  menu-yours: "<green>✔ Jouw stem"
+  started: "<parchment>Stemmen maar! Over <primary><time></primary> kiezen we de kaart. Gebruik de Map Selector."
+  voted: "<parchment>Je stemt op <primary><map></primary>."
+  no-vote-running: "<parchment>Er loopt nu geen stemming."
+  unknown-map: "<parchment>Die kaart staat niet in de stemming."
+  actionbar: "<parchment>Stemmen: <primary><time></primary> <gray>| <parchment>Voorop: <primary><leader></primary> <gray>(<votes>)"
+  actionbar-none: "<parchment>Stemmen: <primary><time></primary> <gray>| <parchment>Nog geen stemmen"
+  waiting-players: "<parchment>Wachten op spelers <gray>(<count>/<min>)"
+  waiting-map: "<parchment>Alle kaarten zijn bezet, even wachten..."
+  cancelled: "<parchment>Stemming gestopt: te weinig spelers."
+  chosen-title: "<primary><map>"
+  chosen-subtitle: "<parchment>heeft gewonnen met <votes> stem(men)"
+  chosen: "<parchment>De kaart is <primary><map></primary> <gray>(<votes> stem(men))<parchment>."
+  overflow: "<parchment>De kaart zit vol. Je doet mee met de volgende ronde."
+
+kingdom:
+  selector-name: "<primary>Kies je kingdom"
+  selector-lore:
+    - "<gray>Rechtsklik om een kingdom te kiezen."
+  menu-title: "Kies je kingdom"
+  menu-members: "<gray>Spelers: <white><count>"
+  menu-member-line: "<dark_gray>• <gray><player>"
+  menu-more: "<dark_gray>  en nog <count> anderen"
+  menu-click: "<yellow>Klik om te kiezen"
+  menu-selected: "<green>✔ Jouw kingdom"
+  menu-full: "<red>Team is vol"
+  chosen: "<parchment>Je speelt voor <kingdom><parchment>."
+  already: "<parchment>Je speelt al voor <kingdom><parchment>."
+  full: "<red>Team is vol"
+  locked: "<parchment>Je kunt je kingdom nu niet meer wisselen."
+  unknown: "<parchment>Kingdom <primary><kingdom></primary> bestaat niet."
+  disabled: "<parchment>Kingdoms staan uit."
+  not-waiting: "<parchment>Een kingdom kiezen kan alleen in de Wachtzaal."
+  assigned: "<parchment>Je had geen kingdom gekozen, je speelt nu voor <kingdom><parchment>."
+  moved: "<parchment>Iedereen koos hetzelfde kingdom, dus jij speelt nu voor <kingdom><parchment>."
+  rebalanced: "<parchment>Voor een eerlijke verdeling speel jij deze ronde voor <kingdom><parchment>."
+  none: "<gray>Geen kingdom"
+  friendly-fire: "<parchment>Dat is je teamgenoot."
+  menu-stats: "<gray>Gewonnen: <white><wins></white>  Kills: <white><kills>"
+  party-followed: "<primary><player></primary> <parchment>koos <kingdom><parchment>, dus jij speelt nu ook voor dat kingdom."
+  party-assigned: "<parchment>Je speelt samen met je party voor <kingdom><parchment>."
+  ranking-header: "<primary><bold>Stand van de kingdoms</bold>"
+  ranking-entry: "<primary>#<nr></primary> <kingdom> <gray>- <white><wins></white> gewonnen, <white><kills></white> kills, <white><players></white>x gespeeld"
+  ranking-empty: "<parchment>Er is nog geen toernooi gespeeld."
+  mode-kingdomstrijd: "<accent>Kingdomstrijd!</accent> <parchment>Je speelt in teams per kingdom. Het laatste kingdom wint."
+
+item:
+  leave-name: "<accent>Verlaten"
+  leave-lore:
+    - "<gray>Klik om terug te keren naar het Kasteel."
+  spectator-name: "<primary>Spelers volgen"
+  spectator-lore:
+    - "<gray>Klik om een speler te volgen."
+
+spectator:
+  menu-title: "Spelers die nog leven"
+  entry-lore:
+    - "<gray>Kingdom: <kingdom>"
+    - "<gray>Gezondheid: <white><health>❤"
+    - "<gray>Kills: <white><kills>"
+    - "<yellow>Klik om te volgen"
+  teleported: "<parchment>Je volgt nu <primary><player></primary>."
+  no-target: "<parchment>Die speler leeft niet meer."
+  not-spectating: "<parchment>Dit kan alleen als je meekijkt."
+
+command:
+  blocked: "<parchment>Dat command werkt niet tijdens een toernooi."
+
+waiting:
+  too-far: "<parchment>Blijf in de Wachtzaal."
+
+list:
+  header: "<primary><bold>Toernooivelden</bold>"
+  entry: "<dark_gray>• <primary><arena></primary> <gray>- <white><state></white> <dark_gray>(<count>/<max>)"
+  empty: "<parchment>Er zijn nog geen toernooivelden."
+
+stats:
+  header: "<primary><bold>⚜ <player> ⚜</bold> <gray>(<rank><gray>)"
+  lines:
+    - "<parchment>Wins: <white><wins>"
+    - "<parchment>Kills: <white><kills> <dark_gray>| <parchment>Deaths: <white><deaths> <dark_gray>| <parchment>K/D: <white><kd>"
+    - "<parchment>Gespeeld: <white><games>"
+    - "<parchment>Langst overleefd: <white><longest>"
+    - "<parchment>Kisten geopend: <white><chests>"
+  not-found: "<parchment>Geen stats gevonden voor <primary><player></primary>."
+
+top:
+  header-wins: "<primary><bold>Top: meeste wins"
+  header-kills: "<primary><bold>Top: meeste kills"
+  header-deaths: "<accent><bold>Top: meeste deaths"
+  header-kisten: "<primary><bold>Top: meeste kisten geopend"
+  header-coins: "<gold><bold>Top: meeste coins"
+  header-punten: "<primary><bold>Top: meeste Strijdpunten"
+  entry: "<gray>#<nr> <white><player> <dark_gray>- <primary><value>"
+  empty: "<parchment>Nog niemand in de top."
+
+state:
+  waiting: "Wachtzaal"
+  starting: "Aftellen"
+  pregame: "Pedestals"
+  grace: "Geen PvP"
+  active: "Bezig"
+  deathmatch: "Het Laatste Duel"
+  ending: "Afgelopen"
+  resetting: "Resetten"
+  disabled: "Gesloten"
+
+event:
+  start: "Start"
+  grace-end: "PvP aan"
+  refill: "Bijvulling"
+  feast: "Gastmaal"
+  airdrop: "Airdrop"
+  border: "Border"
+  deathmatch: "Laatste Duel"
+  fight: "Gevecht"
+  overtime: "Overtime"
+  return: "Naar lobby"
+  none: "-"
+
+scoreboard:
+  title: "<primary><bold>⚔ Toernooi ⚔"
+  lobby-title: "<primary><bold>⚔ Kingdom HG ⚔"
+  lobby:
+    - ""
+    - "<parchment>Speler: <white><player>"
+    - "<parchment>Rang: <rank>"
+    - "<parchment>Coins: <gold><coins>"
+    - "<parchment>Punten: <primary><points>"
+    - ""
+    - "<parchment>Wins: <white><wins> <dark_gray>| <parchment>Kills: <white><kills>"
+    - "<parchment>Deaths: <white><deaths> <dark_gray>| <parchment>Kisten: <white><chests>"
+    - ""
+    - "<parchment>Weektoernooi: <primary><tournament>"
+    - "<parchment>Online: <white><online>"
+    - ""
+    - "<primary><ip>"
+  waiting:
+    - ""
+    - "<parchment>Arena: <white><arena>"
+    - "<parchment>Strijders: <white><players>/<max>"
+    - "<parchment>Stijl: <primary><gamestyle>"
+    - "<parchment>Modus: <white><mode>"
+    - "<parchment>Status: <white><phase>"
+    - "<parchment>Aftellen: <white><time>"
+    - ""
+    - "<parchment>Kingdom: <kingdom>"
+    - ""
+    - "<primary><ip>"
+  game:
+    - ""
+    - "<parchment>Fase: <white><phase>"
+    - "<parchment>Stijl: <primary><gamestyle>"
+    - "<parchment>Modus: <white><mode>"
+    - "<parchment><event>: <white><time>"
+    - ""
+    - "<parchment>Strijders: <white><alive>"
+    - "<parchment>Jouw kills: <white><kills>"
+    - "<parchment>Muren: <white><border>"
+    - "<parchment>Kingdom: <kingdom>"
+    - ""
+    - "<primary><ip>"
+
+bossbar:
+  waiting: "<parchment>Wachtzaal <dark_gray>- <white><players>/<max></white> spelers"
+  starting: "<primary>Start over <white><time>"
+  pregame: "<primary>Op je pedestal <dark_gray>- <white><time>"
+  grace: "<parchment>Geen PvP <dark_gray>- <white><time>"
+  active: "<parchment><event> over <white><time></white> <dark_gray>| <white><alive></white> spelers"
+  deathmatch: "<accent>Het Laatste Duel <dark_gray>- <white><time>"
+  ending: "<primary>Afgelopen <dark_gray>- <white><time>"
+  resetting: "<gray>De kaart wordt gereset"
+
+tab:
+  header: "<newline><primary><bold>⚔ Toernooi ⚔</bold><newline><parchment><arena> <dark_gray>- <white><phase><newline>"
+  footer: "<newline><parchment>Nog over: <white><alive><newline><primary><ip><newline>"
+  lobby-header: "<newline><primary><bold>⚔ Het Toernooi van de Kroon ⚔</bold><newline><parchment>Welkom in de Lobby<newline>"
+  lobby-footer: "<newline><parchment>Coins: <gold><coins> <dark_gray>| <parchment>Online: <white><online><newline><primary><ip><newline>"
+
+sign:
+  lines:
+    - "<dark_red><bold>[Toernooi]"
+    - "<black><arena>"
+    - "<dark_gray><state>"
+    - "<black><count>/<max>"
+
+setup:
+  usage:
+    - "<primary><bold>⚜ Inrichting van een toernooiveld ⚜</bold>"
+    - "<parchment>Nieuw veld: <primary>/toernooi setup <naam> <wereld></primary>"
+    - "<gray>De wereld is de kaart in je serverfolder die als template dient."
+    - "<parchment>Bestaand veld verder inrichten: <primary>/toernooi setup <naam></primary>"
+  started: "<parchment>Je richt nu <primary><arena></primary> in. Klik op de knoppen in de chat."
+  stopped: "<parchment>Gepauzeerd. Verder gaan: <primary>/toernooi setup <naam></primary>."
+  no-session: "<parchment>Je bent niets aan het inrichten. Begin met <primary>/toernooi setup <naam> [wereld]</primary>."
+  not-ready: "<red>Deze stap is nog niet af."
+  needs-template: "<parchment>Toernooiveld <primary><arena></primary> bestaat nog niet. Geef ook de wereld op: <primary>/toernooi setup <arena> <wereld></primary> <gray>(<templates>)"
+  no-lobby: "<parchment>Er is nog geen lobby ingesteld."
+  is-enabled: "<parchment><primary><arena></primary> staat open. Sluit het veld om het in te richten:"
+  header: "<primary><bold>⚜ <arena></bold></primary> <gray>stap <step>/<total>:</gray> <accent><bold><title></bold>"
+  hover: "<gray>Klik: <white><command>"
+  finished:
+    - "<primary><bold><arena> is klaar en open!</bold>"
+    - "<parchment>Meedoen: <primary>/toernooi join <arena></primary>"
+    - "<gray>Testen met weinig spelers? <white>/toernooi forcestart <arena>"
+  step:
+    lobby:
+      title: "De lobby"
+      info:
+        - "<parchment>Ga staan waar spelers na een toernooi terugkomen."
+        - "<gray>Dit geldt voor alle toernooivelden samen."
+    center:
+      title: "Het midden"
+      info:
+        - "<parchment>Ga in de template-wereld <primary><template></primary> midden op De Schatkamer staan."
+        - "<gray>Hier verschijnt het Koninklijk Gastmaal en hier draait de rand omheen."
+    players:
+      title: "Aantal spelers"
+      info:
+        - "<parchment>Nu: minimaal <primary><min></primary>, maximaal <primary><max></primary> spelers."
+        - "<gray>Het maximum bepaalt hoeveel pedestals je nodig hebt. Pas aan of ga door."
+    spawns:
+      title: "De pedestals"
+      info:
+        - "<parchment>Ga op elk pedestal staan en klik op <primary>Pedestal hier</primary>."
+        - "<parchment>Geplaatst: <primary><spawns></primary> van minstens <primary><max></primary>."
+        - "<gray>Strijders kijken automatisch naar het midden."
+    deathmatch:
+      title: "Het Laatste Duel"
+      info:
+        - "<parchment>Zet plekken neer waar de laatste spelers naartoe gaan, dicht bij het midden."
+        - "<parchment>Geplaatst: <primary><deathmatch></primary> <gray>(minstens 1, liefst evenveel als het duel-aantal)"
+    chests:
+      title: "De kisten"
+      info:
+        - "<parchment>Zet kisten op de kaart en zoek ze op met <primary>Kisten scannen</primary>."
+        - "<parchment>Geregistreerd: <primary><chests></primary> kisten."
+        - "<gray>Kisten dicht bij het midden worden automatisch Schatkamer. Andere tier: kijk naar een kist en gebruik <white>Tier instellen</white>."
+    border:
+      title: "De muren"
+      info:
+        - "<parchment>De wereldrand begint op <primary><border></primary> blokken breed rond het midden."
+        - "<gray>Pas aan of ga door."
+    waiting:
+      title: "De Wachtzaal"
+      info:
+        - "<parchment>Ga naar de plek waar spelers wachten tot het toernooi begint."
+        - "<gray>Dit moet buiten de template-wereld zijn, bijvoorbeeld bij de lobby."
+    enable:
+      title: "Openen"
+      info:
+        - "<parchment>Alles is ingesteld. Open de poorten van <primary><arena></primary>!"
+  button:
+    lobby: "<green>[Lobby hier]"
+    to-template: "<aqua>[Naar de kaart]"
+    to-lobby: "<aqua>[Naar de lobby]"
+    center: "<green>[Midden hier]"
+    players: "<yellow>[Aantal aanpassen]"
+    spawn: "<green>[Pedestal hier]"
+    spawn-undo: "<red>[Laatste weg]"
+    deathmatch: "<green>[Duelplek hier]"
+    deathmatch-clear: "<red>[Alles wissen]"
+    scan: "<green>[Kisten scannen]"
+    tier: "<yellow>[Tier instellen]"
+    border: "<yellow>[Rand aanpassen]"
+    waiting: "<green>[Wachtzaal hier]"
+    enable: "<gold><bold>[Openen]</bold>"
+    disable: "<red>[Sluiten]"
+    next: "<gold>[Volgende ▶]"
+    stop: "<gray>[Stoppen]"
+
+checklist:
+  lobby: "Lobby is niet ingesteld (/toernooi setlobby)"
+  template: "Template-wereld <template> bestaat niet"
+  waiting: "Wachtzaal is niet ingesteld"
+  center: "Midden is niet ingesteld"
+  spawns: "Te weinig pedestals: <count> van minstens <max>"
+  deathmatch: "Geen plekken voor Het Laatste Duel"
+  chests: "Geen kisten geregistreerd (/toernooi scanchests)"
+  players: "Ongeldig aantal spelers (min <min>, max <max>)"
+  border: "Ongeldige randgrootte"
+
+admin:
+  created: "<parchment><primary><arena></primary> is aangemaakt op <primary><template></primary>. Je staat nu op de kaart."
+  exists: "<parchment>Er bestaat al een toernooiveld met de naam <primary><arena></primary>."
+  invalid-name: "<parchment>Gebruik alleen kleine letters, cijfers, '-' en '_' (max 32 tekens)."
+  template-missing: "<parchment>Template-wereld <primary><template></primary> bestaat niet in de serverfolder."
+  template-invalid: "<parchment>Die wereld kan niet als template dienen."
+  template-busy: "<red>De template-wereld is in gebruik en kan niet gekopieerd worden."
+  editing: "<parchment>Je bewerkt nu de kaart van <primary><arena></primary>."
+  lobby-set: "<parchment>Lobby ingesteld."
+  waiting-set: "<parchment>Wachtzaal van <primary><arena></primary> ingesteld."
+  not-in-template: "<parchment>Je moet in template-wereld <primary><template></primary> staan. Gebruik <primary>/toernooi edit <arena></primary>."
+  spawn-added: "<parchment>Pedestal <primary>#<nr></primary> toegevoegd aan <primary><arena></primary>."
+  spawn-removed: "<parchment>Pedestal <primary>#<nr></primary> verwijderd uit <primary><arena></primary>."
+  spawn-invalid: "<parchment>Pedestal <primary>#<nr></primary> bestaat niet."
+  center-set: "<parchment>Midden van <primary><arena></primary> ingesteld."
+  deathmatch-added: "<parchment>Duelplek <primary>#<nr></primary> toegevoegd aan <primary><arena></primary>."
+  deathmatch-cleared: "<parchment>Alle duelplekken van <primary><arena></primary> zijn verwijderd."
+  chests-scanning: "<parchment>Kisten zoeken binnen <primary><radius></primary> blokken..."
+  chests-scanned: "<parchment><primary><count></primary> kisten gevonden, waarvan <primary><new></primary> nieuw."
+  tier-set: "<parchment>Deze kist hoort nu bij tier <primary><tier></primary>."
+  tier-unknown: "<parchment>Onbekende tier <primary><tier></primary>. Beschikbaar: <white><tiers>"
+  no-container: "<parchment>Kijk naar een kist (tonnen tellen niet mee)."
+  border-set: "<parchment>Randgrootte van <primary><arena></primary> is nu <primary><size></primary>."
+  players-set: "<parchment><primary><arena></primary> heeft nu minimaal <primary><min></primary> en maximaal <primary><max></primary> spelers."
+  players-invalid: "<parchment>Het minimum moet minstens 2 zijn en niet groter dan het maximum."
+  enabled: "<parchment><primary><arena></primary> is open."
+  disabled: "<parchment><primary><arena></primary> is gesloten."
+  already-enabled: "<parchment><primary><arena></primary> is al geopend."
+  not-enabled: "<parchment><primary><arena></primary> is niet geopend."
+  must-disable: "<parchment>Sluit <primary><arena></primary> eerst met <primary>/toernooi disable <arena></primary>."
+  game-running: "<parchment>Er is een toernooi bezig in <primary><arena></primary>. Stop het eerst met <primary>/toernooi stop <arena></primary>."
+  checklist-header: "<accent><arena> is nog niet klaar. Dit mist nog:"
+  checklist-entry: "<dark_gray>• <red><item>"
+  forcestarted: "<parchment>Het toernooi in <primary><arena></primary> wordt nu gestart."
+  forcestart-failed: "<parchment>Dit kan alleen in de Wachtzaal met minstens 1 speler."
+  stopped: "<parchment>Het toernooi in <primary><arena></primary> is gestopt."
+  not-running: "<parchment>Er is geen toernooi bezig in <primary><arena></primary>."
+  deleted: "<parchment><primary><arena></primary> is verwijderd. De wereld zelf blijft bestaan."
+  spawn-marker: "<primary>Pedestal #<nr>"
+  deathmatch-marker: "<accent>Duelplek #<nr>"
+  center-marker: "<primary>Midden"
+  sign-created: "<parchment>Bord voor <primary><arena></primary> geplaatst."
+  sign-removed: "<parchment>Bord verwijderd."
+  sign-break-hint: "<parchment>Sneak om dit bord weg te halen."
+  info:
+    - "<primary><bold>⚜ <arena> ⚜"
+    - "<parchment>Template: <white><template>"
+    - "<parchment>Status: <white><state> <dark_gray>| <parchment>Geopend: <white><enabled>"
+    - "<parchment>Strijders: <white><min> - <max>"
+    - "<parchment>Pedestals: <white><spawns> <dark_gray>| <parchment>Duelplekken: <white><deathmatch>"
+    - "<parchment>Kisten: <white><chests> <dark_gray>| <parchment>Rand: <white><border>"
+  info-ready: "<green>✔ Klaar om te openen."
+
+coins:
+  earned: "<gold>+<amount> Coins <gray>(totaal <total>)"
+  balance: "<primary><player></primary> <parchment>heeft <gold><total></gold> Coins."
+  given: "<parchment><gold><amount></gold> Coins gegeven aan <primary><player></primary>."
+  set: "<parchment>Coins van <primary><player></primary> ingesteld op <gold><total></gold>."
+
+shop:
+  item-name: "<gold><bold>Lobby Winkel"
+  item-lore:
+    - "<gray>Rechtsklik om chatkleuren, prefixen,"
+    - "<gray>arrow trails en meer te kopen met Coins!"
+  trails-item-name: "<aqua><bold>Arrow Trails"
+  trails-item-lore:
+    - "<gray>Rechtsklik om je pijlspoor te kiezen."
+  menu-title: "Lobby Winkel"
+  disabled: "<parchment>De Lobby Winkel staat uit."
+  wallet: "<gold>Jouw Coins: <white><total>"
+  back: "<gray>« Terug naar de winkel"
+  clear-name: "<red>Uitzetten / Standaard"
+  clear-lore:
+    - "<gray>Klik om dit cosmetische item uit te zetten."
+  category:
+    chat-colors-name: "<#D4A017><bold>Chatkleuren"
+    chat-colors-lore:
+      - "<gray>Kies een kleur voor jouw berichten in de chat."
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+    prefixes-name: "<#4A6FA5><bold>Prefixen <gray>(Optioneel)"
+    prefixes-lore:
+      - "<gray>Toon een speciale titel in chat en tab."
+      - "<gray>Optioneel: je kunt hem altijd uitzetten."
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+    arrow-trails-name: "<#00CED1><bold>Arrow Trails"
+    arrow-trails-lore:
+      - "<gray>Laat magische sporen achter je pijlen!"
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+    kill-effects-name: "<#E74C3C><bold>Kill Effecten"
+    kill-effects-lore:
+      - "<gray>Speciale effecten wanneer je iemand uitschakelt."
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+    win-effects-name: "<#F1C40F><bold>Overwinningseffecten"
+    win-effects-lore:
+      - "<gray>Vier je overwinning in stijl!"
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+    trim-patterns-name: "<#C0C0C0><bold>Armor Trim Patronen"
+    trim-patterns-lore:
+      - "<gray>Kies het smeedpatroon op jouw Kingdom-harnas."
+      - "<gray>De kleur blijft die van jouw kingdom!"
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+    kill-sounds-name: "<#E67E22><bold>Kill Geluiden"
+    kill-sounds-lore:
+      - "<gray>Kies welk geluid afspeelt bij elke kill."
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+    kill-messages-name: "<#B22222><bold>Kill Berichten"
+    kill-messages-lore:
+      - "<gray>Verander de chatmelding wanneer jij iemand doodt."
+      - "<gray>Actief: <active>"
+      - "<yellow>Klik om te openen"
+  status-equipped: "<green>✔ Actief"
+  status-owned: "<yellow>In bezit, klik om aan te zetten"
+  status-free: "<yellow>Gratis, klik om aan te zetten"
+  status-buy: "<gold>Klik om te kopen voor <price> Coins"
+  status-too-expensive: "<red>Kost <price> Coins <gray>(je hebt er <total>)"
+  none: "<gray>Geen"
+  bought: "<parchment>Je hebt <item> <parchment>gekocht voor <gold><price></gold> Coins! Je hebt er nog <gold><total></gold>."
+  equipped: "<parchment>Je gebruikt nu <item><parchment>."
+  cleared: "<parchment>Je hebt je <category> uitgezet."
+  too-few-coins: "<red>Je hebt <price> Coins nodig, je hebt er <total>."
+  menu-chat-colors: "Chatkleuren"
+  menu-prefixes: "Prefixen (Optioneel)"
+  menu-arrow-trails: "Arrow Trails"
+  menu-kill-effects: "Kill Effecten"
+  menu-win-effects: "Overwinningseffecten"
+  menu-trim-patterns: "Armor Trim Patronen"
+  menu-kill-sounds: "Kill Geluiden"
+  menu-kill-messages: "Kill Berichten"
+  category-name-chat_color: "chatkleur"
+  category-name-prefix: "prefix"
+  category-name-arrow_trail: "arrow trail"
+  category-name-kill_effect: "kill effect"
+  category-name-win_effect: "overwinningseffect"
+  category-name-trim_pattern: "armor trim patroon"
+  category-name-kill_sound: "kill geluid"
+  category-name-kill_message: "kill bericht"
+
+gamestyle:
+  announced: "<primary><bold>⚔ Gamestyle:</bold></primary> <white><style>"
+  kingdom-gear: "<parchment>Je hebt jouw <primary>Kingdom-uitrusting (Iron Prot II-III)</primary> ontvangen!"
+  mania-started: "<accent><bold>⚡ MANIA!</bold></accent> <parchment>Extra loot, sneller tempo en bonussen bij kills!"
+  empire-vs-kingdom: "<accent><bold>⚔ EMPIRE VS <kingdom>!</bold></accent> <parchment>Verdedig jouw zijde tot het einde!"
+  set: "<parchment>Gamestyle van <primary><arena></primary> ingesteld op <primary><style></primary>."
+  reset-vote: "<parchment>Gamestyle van <primary><arena></primary> wordt weer gekozen door te stemmen."
+  unknown: "<parchment>Onbekende gamestyle. Kies uit: <primary><styles></primary>."
+
+weekly:
+  disabled: "<parchment>Automatische weektoernooien staan uit."
+  info:
+    - "<primary><bold>⚜ Wekelijks Toernooi ⚜</bold>"
+    - "<parchment>Volgende editie: <white><when> <gray>(over <countdown>)"
+    - "<parchment>Gamestyle: <primary><style>"
+    - "<parchment>Beloning winnaar: <gold><coins> Coins</gold><gray>, <primary><points> Strijdpunten"
+    - "<parchment>Vorige kampioen: <white><last_winner>"
+  info-open: "<green>De inschrijving is NU open! Klik of typ <primary>/toernooi weektoernooi join</primary>."
+  no-winner-yet: "Nog niemand"
+  status-open: "<green>NU OPEN!"
+  status-running: "<accent>BEZIG!"
+  status-off: "<gray>Uit"
+  announce-soon: "<primary><bold>⚜ Weektoernooi!</bold></primary> <parchment>Over <primary><minutes> min</primary> begint het Wekelijkse Toernooi (<white><style></white>)!"
+  registration-open: "<primary><bold>⚜ HET WEKELIJKSE TOERNOOI IS GEOPEND! ⚜</bold></primary> <parchment>Gamestyle: <white><style></white>. Inschrijven kan nog <primary><time></primary>!"
+  join-button: "<green><bold>[Klik om mee te doen!]</bold>"
+  join-hover: "<gray>Klik: <white>/toernooi weektoernooi join"
+  registration-tick: "<parchment>Het Wekelijkse Toernooi start over <primary><time></primary>! Doe mee: <primary>/toernooi weektoernooi join</primary>"
+  not-open: "<parchment>Er staat nu geen inschrijving voor een weektoernooi open."
+  no-arena: "<red>Geen beschikbaar toernooiveld gevonden voor het weektoernooi."
+  cancelled-players: "<accent>Het Wekelijkse Toernooi is geannuleerd: te weinig deelnemers <gray>(<count>/<min>)."
+  cancelled-admin: "<accent>Het Wekelijkse Toernooi is geannuleerd door de staf."
+  started-admin: "<parchment>Wekelijks toernooi gestart in <primary><arena></primary> met stijl <primary><style></primary>."
+  already-open: "<parchment>Er loopt al een weektoernooi."
+  champion: "<primary><bold>⚜ WEEKKAMPIOEN! ⚜</bold></primary> <white><winner></white> <parchment>heeft het Wekelijkse Toernooi gewonnen!"
+  bonus-reward: "<gold>⚜ Weektoernooi-bonus ontvangen!"
+
+daily:
+  menu-title: "Dagelijkse Streak (/daily)"
+  day-title: "<primary><bold>Dag <day>"
+  claimed: "<green>✔ Geclaimd"
+  claimable: "<gold><bold>Klik om te claimen!"
+  locked: "<gray>Kom morgen terug!"
+  already-claimed: "<parchment>Je hebt vandaag je dagelijkse beloning al geclaimd! <gray>(Streak: <streak> dagen)"
+  reward-claimed: "<gold><bold>⚜ Dag <day> Streak!</bold></gold> <parchment>Je ontving <gold><coins> Coins</gold>, <primary><points> Punten</primary> en <aqua><xp> XP</aqua>!"
+  streak-info: "<parchment>Huidige streak: <gold><streak> dag(en)"
+  disabled: "<parchment>Dagelijkse streaks staan uit."
+
+level:
+  info:
+    - "<primary><bold>⚜ Jouw Level & Prestige ⚜</bold>"
+    - "<parchment>Level: <white><level>/<max> <gold><prestige>"
+    - "<parchment>XP: <aqua><xp>/<needed></aqua> <green><bar></green><dark_gray><rest>"
+    - "<parchment>Prestige Coin-bonus: <gold>+<bonus>%"
+    - "<parchment>Actieve multiplier: <aqua><mult>x Coins / <xpmult>x XP"
+  level-up: "<aqua><bold>▲ LEVEL UP!</bold></aqua> <parchment>Je bent nu <primary>Level <level></primary>!"
+  milestone: "<gold><bold>⚜ LEVEL MILESTONE!</bold></gold> <parchment>Extra beloning voor Level <level>: <gold>+<coins> Coins</gold>, <primary>+<points> Punten</primary>!"
+  milestone-key: "<light_purple> + 1 Schatkist-sleutel!"
+  prestige-success: "<gold><bold>★ PRESTIGE <prestige>!</bold></gold> <parchment>Je bent gereset naar Level 1 met <gold>+<bonus>%</gold> permanente Coin-bonus!"
+  prestige-not-ready: "<parchment>Je hebt <primary>Level <max></primary> nodig om te prestigën (je bent nu Level <level>)."
+  prestige-max: "<parchment>Je hebt het hoogste Prestige-niveau al bereikt!"
+  booster-started: "<aqua><bold>⚡ BOOSTER ACTIEF!</bold></aqua> <parchment>Je krijgt <white><mult>x Coins & XP</white> voor <primary><minutes> minuten</primary>!"
+  booster-given: "<parchment>Booster van <primary><minutes> min</primary> gegeven aan <primary><player></primary>."
+  double-weekend-active: "<gold><bold>⚡ DUBBEL COINS & XP WEEKEND ACTIEF!</bold>"
+
+pass:
+  menu-title: "Kroonpas — Seizoen <season>"
+  disabled: "<parchment>De Kroonpas staat uit."
+  tier-title: "<primary><bold>Tier <tier>"
+  status-claimed: "<green>✔ Geclaimd"
+  status-ready: "<gold><bold>Klik om te claimen!"
+  status-locked: "<gray>Benodigde XP: <white><xp>/<needed>"
+  claimed: "<gold><bold>⚜ Kroonpas Tier <tier>!</bold></gold> <parchment>Beloning geclaimd: <reward>"
+  page-prev: "<gray>« Vorige pagina"
+  page-next: "<gray>Volgende pagina »"
+
+achievement:
+  menu-title: "Prestaties (<done>/<total>)"
+  disabled: "<parchment>Prestaties staan uit."
+  unlocked: "<gold><bold>★ PRESTATIE BEHAALD!</bold></gold> <name> <gray>(<gold>+<coins> Coins</gold>, <aqua>+<xp> XP</aqua>)"
+  progress: "<gray>Voortgang: <white><value>/<goal></white> <green><bar></green><dark_gray><rest>"
+  reward: "<gray>Beloning: <gold><coins> Coins</gold>, <aqua><xp> XP"
+  done: "<green>✔ Behaald"
+  open: "<yellow>Nog bezig"
+
+bounty:
+  placed-streak: "<gold><bold>☠ PREMIE!</bold></gold> <primary><player></primary> <parchment>heeft een premie van <gold><amount> Coins</gold> op zijn hoofd!"
+  placed-manual: "<gold><bold>☠ PREMIE!</bold></gold> <primary><setter></primary> <parchment>zette <gold><amount> Coins</gold> op het hoofd van <primary><target></primary>!"
+  claimed: "<gold><bold>☠ PREMIE GEÏND!</bold></gold> <primary><killer></primary> <parchment>schakelde <primary><victim></primary> uit en wint <gold><amount> Coins</gold>!"
+  not-in-game: "<parchment>Je kunt alleen een premie zetten tijdens een toernooi."
+  invalid-target: "<parchment>Die speler doet niet mee of leeft niet meer."
+  self: "<parchment>Je kunt geen premie op jezelf zetten."
+  too-low: "<parchment>Minimale premie is <gold><min> Coins</gold>."
+  too-few-coins: "<red>Je hebt niet genoeg Coins voor deze premie."
+
+mastery:
+  menu-title: "Kingdom Mastery"
+  disabled: "<parchment>Kingdom Mastery staat uit."
+  rank-up: "<gold><bold>⚜ KINGDOM MASTERY!</bold></gold> <parchment>Je bent nu <tier> <parchment>in <kingdom><parchment>! <gold>+<coins> Coins"
+  lore-stats: "<gray>Gespeeld: <white><games></white> | Gewonnen: <white><wins>"
+  lore-xp: "<gray>Mastery XP: <aqua><xp>"
+  lore-tier: "<gray>Niveau: <tier>"
+  lore-next: "<gray>Volgende niveau: <next> <gray>(<white><xp>/<need></white>)"
+  lore-max: "<green>✔ Maximaal niveau bereikt!"
+  weekly-header: "<gold><bold>⚜ Wekelijkse Kingdom Oorlog (<week>) ⚜</bold>"
+  weekly-empty: "<parchment>Deze week is er nog geen toernooi gespeeld."
+
+crate:
+  menu-title: "Lobby Mystery Crate"
+  disabled: "<parchment>Mystery Crates staan uit."
+  no-keys: "<red>Je hebt geen Schatkist-sleutels! <gray>Verdien ze via Weeklies, Daily Streak Dag 7 of de Kroonpas."
+  keys-given: "<parchment><light_purple><amount></light_purple> sleutel(s) gegeven aan <primary><player></primary>."
+  keys-received: "<light_purple><bold>🔑 +<amount> Schatkist-sleutel!</bold></light_purple> <gray>Gebruik <white>/crate</white> of open de kist in de lobby!"
+  won: "<gold><bold>⚜ SCHATKIST!</bold></gold> <parchment>Je won: <reward><parchment>!"
+  won-cosmetic: "<light_purple><bold>⚜ ZELDZAME COSMETIC!</bold></light_purple> <parchment>Je ontgrendelde <item><parchment>!"
+  duplicate-refund: "<parchment>Je had al alle cosmetics in deze categorie — je krijgt <gold><coins> Coins</gold> terug!"
+  set: "<parchment>Lobby Mystery Crate ingesteld op de kist waar je naar kijkt."
+  removed: "<parchment>Lobby Mystery Crate verwijderd."
+  look-at-chest: "<parchment>Kijk naar een kist of ender chest in de lobby."
+
+first-blood: "<accent><bold>⚔ FIRST BLOOD!</bold></accent> <primary><killer></primary> <parchment>maakte de eerste kill op <primary><victim></primary>!"

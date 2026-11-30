@@ -1,0 +1,772 @@
+# ============================================================
+#  ⚔ KingdomToernooi - Het Toernooi van de Kroon
+#  play.thekingdomserver.nl
+#
+#  Alle tijden zijn in seconden, tenzij anders vermeld.
+#  Na aanpassen: /toernooi reload (lopende toernooien gebruiken
+#  hun oude instellingen tot ze afgelopen zijn).
+# ============================================================
+
+# --- Opslag van statistieken en spelerstatus ---
+storage:
+  # sqlite (standaard, geen installatie nodig) of mysql
+  type: sqlite
+  sqlite-file: toernooi.db
+  table-prefix: toernooi_
+  mysql:
+    host: localhost
+    port: 3306
+    database: kingdom
+    username: root
+    password: ''
+    pool-size: 4
+
+# --- Tijden ---
+timers:
+  # Aftellen in de Wachtzaal zodra het minimum aantal strijders er is
+  lobby-countdown: 60
+  # Aftellen wordt ingekort tot deze waarde als de arena vol zit
+  full-countdown: 10
+  # Bevroren op het pedestal voor de start
+  pregame: 15
+  # De wapenstilstand: geen PvP na de start
+  grace: 60
+  # Duur van de kroning voordat iedereen terugkeert
+  ending: 12
+  # Momenten (na de start, inclusief wapenstilstand) waarop de schatkamers opnieuw gevuld worden
+  refills: [420, 900]
+  # Na deze tijd begint Het Laatste Duel altijd
+  max-game-time: 1500
+
+# --- Pedestals ---
+pedestal:
+  # Wat gebeurt er als een strijder te vroeg van zijn pedestal stapt?
+  # NOTHING = niets, TELEPORT_BACK = terugzetten, EXPLODE = ontploffing (strijder valt)
+  early-leave: TELEPORT_BACK
+
+# --- Wereldrand ("De muren van het toernooiveld") ---
+border:
+  enabled: true
+  damage-per-block: 0.5
+  damage-buffer: 2.0
+  warning-distance: 10
+  # Fases: 'at' = moment na de start, 'size' = factor van de arena-randgrootte,
+  # 'duration' = hoe lang het krimpen duurt
+  phases:
+    - at: 300
+      size: 0.6
+      duration: 180
+    - at: 720
+      size: 0.35
+      duration: 180
+    - at: 1140
+      size: 0.15
+      duration: 180
+
+# --- Het Koninklijk Gastmaal ---
+feast:
+  enabled: true
+  # Moment na de start waarop het gastmaal verschijnt
+  at: 600
+  # Hoe lang vooraf de heraut het gastmaal aankondigt
+  announce-before: 60
+  # Aantal kisten in een kring rond het midden
+  chests: 8
+  radius: 4
+  # Loot-tier uit loot.yml
+  tier: gastmaal
+
+# --- Het Laatste Duel ---
+deathmatch:
+  # Start zodra er zoveel strijders (of minder) over zijn
+  players: 3
+  countdown: 10
+  # Randgrootte tijdens het duel
+  border-size: 50
+  # Duurt het duel langer dan dit, dan sluiten de muren zich volledig
+  max-duration: 180
+  final-size: 6
+  shrink-time: 60
+  # Schade per seconde aan alle strijders na max-duration (1.0 = een half hartje)
+  overtime-damage: 1.0
+
+# --- Gevecht ---
+combat:
+  # Een kill telt voor de laatste aanvaller binnen dit aantal seconden.
+  # Uitloggen tijdens het toernooi telt als sneuvelen.
+  tag-seconds: 15
+
+# --- Toeschouwers (Gevallenen) ---
+spectator:
+  # FLY = onzichtbaar vliegen met kompas-menu, SPECTATOR = vanilla spectator-modus
+  mode: FLY
+  # GRAY = grijs in de tab-lijst, HIDDEN = verborgen voor levende strijders
+  tab: GRAY
+
+# --- Wachtzaal ---
+waiting-room:
+  # Strijders die verder dan deze afstand weglopen, worden teruggezet
+  radius: 40
+
+# --- Kisten ---
+chests:
+  # Standaardstraal voor /toernooi scanchests
+  scan-radius: 150
+  # Kisten binnen deze afstand van het midden worden automatisch 'schatkamer'
+  schatkamer-radius: 10
+
+# --- Bescherming van het toernooiveld ---
+# Ondersteunt jokertekens, bijvoorbeeld "*_LEAVES".
+protection:
+  breakable:
+    - "*_LEAVES"
+    - SHORT_GRASS
+    - TALL_GRASS
+    - FERN
+    - LARGE_FERN
+    - DEAD_BUSH
+    - VINE
+    - COBWEB
+    - TNT
+    - FIRE
+    - CAKE
+    - SWEET_BERRY_BUSH
+    - BROWN_MUSHROOM
+    - RED_MUSHROOM
+  placeable:
+    - TNT
+    - FIRE
+    - COBWEB
+    - CAKE
+  # Geplaatste TNT ontsteekt direct
+  tnt-auto-ignite: true
+  tnt-fuse-ticks: 40
+  # Mag vuur zich verspreiden?
+  fire-spread: false
+
+# --- Kroning ---
+crown:
+  enabled: true
+  # Mag de Kroon van de Kampioen mee terug naar de hoofdwereld?
+  keep-item: false
+  # Hoe lang er vuurwerk afgaat
+  firework-seconds: 6
+
+# --- Aankondigingen ---
+broadcast:
+  # Kampioen server-breed aankondigen
+  win-server-wide: true
+  # Start van een toernooi server-breed aankondigen
+  start-server-wide: false
+
+# --- Kaartstemming ---
+# Iedereen in de lobby (survival of adventure, niet in een toernooi) doet automatisch mee.
+# Spelers krijgen een Map Selector en stemmen op een geopend toernooiveld; na 'seconds'
+# gaat iedereen naar de kaart met de meeste stemmen. Spelers in creative of spectator
+# (bijvoorbeeld beheerders die bouwen) doen niet mee.
+map-vote:
+  enabled: true
+  seconds: 30
+  # Zoveel spelers moeten in de lobby staan voordat de stemming begint
+  min-players: 2
+  # Hotbarvak (0-8) voor de Map Selector
+  hotbar-slot: 4
+
+# --- Spawn ---
+# Iedereen spawnt in de Wachtzaal van deze kaart: bij inloggen, na doodgaan buiten een toernooi
+# en na afloop van een toernooi (bij return.target: LOBBY). Gebruik de naam van de kaart,
+# bijvoorbeeld: waiting-room: kroonvallei
+# Leeg = de Wachtzaal van de eerste kaart (op naam) die er een heeft. Geen Wachtzaal = de lobby.
+spawn:
+  waiting-room: ""
+
+# --- Terugkeer na het toernooi ---
+return:
+  # LOBBY = naar de lobby (/toernooi setlobby), PREVIOUS = terug naar waar de speler stond
+  target: LOBBY
+
+# --- Beloningen ---
+# 'money' werkt alleen met Vault + een economy-plugin.
+# Commands worden door de console uitgevoerd; gebruik <player> voor de spelernaam.
+# 'points' zijn Strijdpunten (voor klassen); 'coins' zijn Coins (voor de Lobby Winkel: chatkleuren, prefixen, arrow trails en meer).
+rewards:
+  win:
+    points: 50
+    coins: 100
+    money: 250
+    commands: []
+  kill:
+    points: 10
+    coins: 20
+    money: 25
+    commands: []
+  participation:
+    points: 5
+    coins: 10
+    money: 10
+    commands: []
+
+# --- Speciale items ---
+# In loot.yml zet je ze in een kist met 'special: <naam>' (springlaarzen, geluksblok, rookbom, enterhaak, hoorn).
+# Het Koningskanon zit er altijd precies 1 keer per toernooi in, in een kist in het midden.
+specials:
+  enabled: true
+  # Schade van het kanon (2 = 1 hartje, 16 = 8 hartjes)
+  cannon-damage: 16
+  jump-boots-charges: 3
+  grappling-hook-uses: 5
+  smoke-radius: 5
+  smoke-seconds: 4
+  # Zo lang lichten vijanden op na de Hoorn van de Heraut
+  horn-seconds: 8
+  lucky-block:
+    # Zoveel gelukskisten (sponsblokken) verschijnen er per toernooi naast de kisten
+    per-game: 5
+    # Hoe vaak elke uitkomst voorkomt (0 = nooit)
+    outcomes:
+      loot: 6
+      special: 3
+      golden-apples: 3
+      heal: 3
+      chickens: 2
+      fireworks: 2
+      lightning: 2
+      poison: 2
+      zombies: 2
+      tnt: 1
+      launch: 2
+      anvil: 1
+
+# --- Airdrops ---
+# Tijdens de strijd valt er een kist uit de lucht op een willekeurige plek binnen de border.
+# Een lichtstraal wijst de plek aan tot iemand hem opent. Tijden zijn seconden na de start.
+airdrops:
+  enabled: true
+  times: [300, 720]
+  # Loot-tier uit loot.yml
+  tier: airdrop
+  fall-height: 40
+
+# --- Party's ---
+# Met /toernooi party nodig je vrienden uit. Bij de kaartstemming gaan party's samen naar dezelfde kaart,
+# partygenoten spelen voor hetzelfde kingdom en (met allies: true) kunnen elkaar niet raken en winnen samen.
+parties:
+  enabled: true
+  max-size: 3
+  invite-seconds: 60
+  allies: true
+
+# --- Kill-streaks ---
+kill-streaks:
+  enabled: true
+  # Bij deze aantallen kills krijgt het toernooi een melding
+  announce-at: [3, 5, 7, 10]
+  # Vanaf dit aantal hoort de hele server het
+  server-wide-from: 5
+  # Vanaf dit aantal kills krijg je per kill extra Strijdpunten
+  bonus-from: 3
+  bonus-points: 5
+  # Wie iemand met minstens zoveel kills uitschakelt, krijgt extra punten
+  shutdown-from: 3
+  shutdown-points: 15
+
+# --- Antistalling ---
+# Als er nog maar weinig spelers over zijn, licht wie te lang op dezelfde plek blijft op.
+anti-stalling:
+  enabled: true
+  # Werkt als er zoveel of minder spelers over zijn
+  max-players: 3
+  # Zo lang mag je binnen 'radius' blokken blijven staan
+  seconds: 60
+  radius: 6
+
+# --- Ranglijsten in de Wachtzaal ---
+# Neerzetten met /toernooi hologram zet <wins|kills|punten|kingdoms>
+holograms:
+  refresh-seconds: 60
+  size: 10
+
+# --- Opdrachten ---
+# Alle dagelijkse/wekelijkse opdrachten, completion-bonussen en de 7-dagen Daily Streak staan in quests.yml.
+# Levels, Prestige, Kroonpas, Prestaties, Premies, Kingdom Mastery en Mystery Crate staan in progression.yml.
+
+# --- Klassen ---
+# Iedereen kiest in de Wachtzaal een klasse. Klassen met een prijs koop je één keer met Strijdpunten.
+# upgrades: niveaus die je daarna met rechtsklik in het klassemenu koopt. De bonussen tellen op:
+#   effect-seconds  extra seconden op start-effecten, kill-effecten en de vaardigheid
+#   ability-uses    extra keren de vaardigheid
+#   items           extra startitems
+# items: MATERIAAL of MATERIAAL:aantal. Effecten: type (zoals speed), seconds, amplifier (0 = niveau I).
+kits:
+  enabled: true
+  list:
+    ridder:
+      name: "<#C0C0C0>Ridder"
+      icon: IRON_CHESTPLATE
+      price: 0
+      lore:
+        - "<gray>Begint met een leren borstplaat."
+        - "<gray>Vaardigheid: 5 seconden Resistance II (1x)."
+      items: [LEATHER_CHESTPLATE]
+      ability: { type: resistance, seconds: 5, amplifier: 1, uses: 1 }
+      upgrades:
+        - price: 100
+          lore: ["<gray>Vaardigheid 2 seconden langer."]
+          effect-seconds: 2
+        - price: 250
+          lore: ["<gray>Vaardigheid 1x extra te gebruiken."]
+          ability-uses: 1
+    boogschutter:
+      name: "<#2E8B57>Boogschutter"
+      icon: BOW
+      price: 0
+      lore:
+        - "<gray>Begint met een boog en 8 pijlen."
+      items: [BOW, "ARROW:8"]
+      upgrades:
+        - price: 100
+          lore: ["<gray>4 extra pijlen."]
+          items: ["ARROW:4"]
+        - price: 250
+          lore: ["<gray>Nog eens 4 extra pijlen."]
+          items: ["ARROW:4"]
+    dief:
+      name: "<#7F7F7F>Dief"
+      icon: LEATHER_BOOTS
+      price: 150
+      lore:
+        - "<gray>Eerste 60 seconden Speed I."
+        - "<gray>Begint met 2 brood."
+      items: ["BREAD:2"]
+      start-effects:
+        - { type: speed, seconds: 60, amplifier: 0 }
+      upgrades:
+        - price: 150
+          lore: ["<gray>Speed 20 seconden langer."]
+          effect-seconds: 20
+        - price: 300
+          lore: ["<gray>1 extra gouden wortel."]
+          items: [GOLDEN_CARROT]
+    alchemist:
+      name: "<#CD5CAB>Alchemist"
+      icon: BREWING_STAND
+      price: 250
+      lore:
+        - "<gray>Begint met een willekeurig goed drankje."
+      random-potion: true
+      upgrades:
+        - price: 200
+          lore: ["<gray>Begint ook met 2 gouden wortels."]
+          items: ["GOLDEN_CARROT:2"]
+    heler:
+      name: "<#F82423>Heler"
+      icon: GLISTERING_MELON_SLICE
+      price: 300
+      lore:
+        - "<gray>Na elke kill 4 seconden Regeneration II."
+      kill-effects:
+        - { type: regeneration, seconds: 4, amplifier: 1 }
+      upgrades:
+        - price: 200
+          lore: ["<gray>Regeneration na een kill 2 seconden langer."]
+          effect-seconds: 2
+        - price: 400
+          lore: ["<gray>Begint met een gouden appel."]
+          items: [GOLDEN_APPLE]
+    verkenner:
+      name: "<#4A6FA5>Verkenner"
+      icon: COMPASS
+      price: 400
+      lore:
+        - "<gray>Kompas dat naar de dichtstbijzijnde vijand wijst"
+        - "<gray>(werkt zodra PvP aan staat)."
+      tracker: true
+      upgrades:
+        - price: 250
+          lore: ["<gray>Begint met 4 gebakken kip."]
+          items: ["COOKED_CHICKEN:4"]
+
+# --- Opties stemmen in de Wachtzaal ---
+# Spelers stemmen met het boek in hun hotbar. Meeste stemmen wint, bij gelijkspel de eerste keuze.
+options:
+  enabled: true
+  gamestyle: true
+  team-mode: true
+  time: true
+  weather: true
+  specials: true
+  health: true
+  tempo: true
+  # Bij 'snel' worden alle tijden (border, gastmaal, bijvullen, duel) hiermee vermenigvuldigd
+  fast-factor: 0.6
+
+# --- Kingdoms ---
+# Alle 14 kingdoms, banners, prefixes, armor trims en eerlijke verdeling staan in kingdoms.yml.
+
+# --- Rangen ---
+# Alle rangen op basis van gewonnen kronen staan in ranks.yml.
+
+# --- Toegestane commands tijdens een toernooi ---
+# Alles wat hier niet staat, wordt geblokkeerd (behalve met kingdomtoernooi.bypass).
+command-whitelist:
+  - toernooi
+  - hg
+  - coins
+  - arrowtrails
+  - pijlspoor
+  - shop
+  - winkel
+  - chatkleur
+  - prefix
+  - leaderboard
+  - daily
+  - dagelijks
+  - level
+  - xp
+  - prestige
+  - pas
+  - kroonpas
+  - prestaties
+  - achievements
+  - premie
+  - bounty
+  - mastery
+  - crate
+  - msg
+  - tell
+  - w
+  - r
+  - reply
+
+# --- Weergave ---
+ui:
+  server-ip: play.thekingdomserver.nl
+  scoreboard: true
+  bossbar: true
+  # Zet uit als een tab-plugin (zoals TAB) header en footer beheert
+  tablist: true
+
+# --- Geluiden ---
+# Gebruik Minecraft sound-keys, zie https://minecraft.wiki/w/Sounds.json
+sounds:
+  announce:
+    sound: "minecraft:item.goat_horn.sound.0"
+    volume: 1.0
+    pitch: 1.0
+  countdown:
+    sound: "minecraft:block.note_block.basedrum"
+    volume: 1.0
+    pitch: 0.8
+  countdown-final:
+    sound: "minecraft:block.note_block.basedrum"
+    volume: 1.0
+    pitch: 1.3
+  start-bell:
+    sound: "minecraft:block.bell.use"
+    volume: 1.0
+    pitch: 0.9
+  cannon:
+    sound: "minecraft:entity.generic.explode"
+    volume: 0.5
+    pitch: 0.5
+  refill:
+    sound: "minecraft:item.goat_horn.sound.1"
+    volume: 1.0
+    pitch: 1.0
+  feast:
+    sound: "minecraft:item.goat_horn.sound.2"
+    volume: 1.0
+    pitch: 1.0
+  border:
+    sound: "minecraft:block.beacon.deactivate"
+    volume: 1.0
+    pitch: 0.7
+  crown:
+    sound: "minecraft:ui.toast.challenge_complete"
+    volume: 1.0
+    pitch: 1.0
+  kingdom-select:
+    sound: "minecraft:item.armor.equip_chain"
+    volume: 1.0
+    pitch: 1.0
+  join:
+    sound: "minecraft:block.wooden_door.open"
+    volume: 0.8
+    pitch: 0.8
+  denied:
+    sound: "minecraft:block.note_block.bass"
+    volume: 1.0
+    pitch: 0.6
+
+# --- Effecten ---
+effects:
+  # Vuurwerkkleuren bij een kroning (huisstijl)
+  firework-colors: ["#D4A017", "#8B0000", "#F1E3C6"]
+  # Partikels rond de pedestals tijdens het aftellen
+  pedestal-particles: true
+
+# --- Lobby ---
+# Scoreboard, schade uitzetten en snelkoppelingen voor spelers in de lobby.
+lobby:
+  scoreboard: true
+  tablist: true
+  disable-damage: true
+  disable-hunger: true
+  # Hotbarvakken (0-8, -1 = uit) voor Lobby Winkel en Arrow Trails in de lobby
+  shop-slot: 2
+  trails-slot: 6
+
+# --- Chat & Tab prefixen ---
+# Alle instellingen voor chat, tab, optionele prefixen en chatkleuren staan in prefixes.yml.
+
+# --- Gamestyles ---
+# Spelers stemmen in de Wachtzaal op een gamestyle, of een admin / weektoernooi legt hem vast.
+# Keuzes: normaal, kingdom, mania, empire_vs_kingdom
+gamestyles:
+  default: normaal
+  kingdom:
+    # Kingdoms strijden als teams (geen friendly fire) met Iron Protection II-III uitrusting
+    team-mode: true
+    give-armor: true
+    min-protection: 2
+    max-protection: 3
+    sword-sharpness: 1
+    golden-apples: 2
+    steak: 8
+  mania:
+    # Sneller tempo, kortere wapenstilstand, extra loot en geluksblokken, snelheidsboost bij kills
+    tempo-factor: 0.65
+    grace-seconds: 20
+    extra-lucky-blocks: 5
+    speed-amplifier: 0
+    kill-speed-seconds: 8
+    kill-absorption-seconds: 10
+    double-loot: true
+  empire-vs-kingdom:
+    # Empire tegen één willekeurig kingdom uit kingdoms.list
+    empire-id: empire
+    empire-name: "<dark_red>EMPIRE"
+    empire-prefix: "<gray>[<dark_red>EMPIRE<gray>]"
+    empire-color: "red"
+    empire-icon: RED_BANNER
+    empire-trim: REDSTONE
+    give-kingdom-gear: true
+
+# --- Lobby Winkel & Cosmetics (te koop met Coins) ---
+# Chatkleuren en optionele prefixen staan in prefixes.yml; arrow trails, kill- en win-effecten staan hieronder.
+cosmetics:
+  enabled: true
+  arrow-trails:
+    vuur:
+      name: "<#E67E22>Vuurspoor"
+      particle: FLAME
+      icon: BLAZE_POWDER
+      price: 150
+    harten:
+      name: "<#FF5555>Harten"
+      particle: HEART
+      icon: RED_DYE
+      price: 200
+    magie:
+      name: "<#9B59B6>Magie"
+      particle: ENCHANT
+      icon: ENCHANTING_TABLE
+      price: 200
+    ender:
+      name: "<#8E44AD>Ender"
+      particle: PORTAL
+      icon: ENDER_PEARL
+      price: 250
+    sneeuw:
+      name: "<#E0F7FA>Sneeuwvlokken"
+      particle: SNOWFLAKE
+      icon: SNOWBALL
+      price: 150
+    smaragd:
+      name: "<#2ECC71>Smaragd"
+      particle: HAPPY_VILLAGER
+      icon: EMERALD
+      price: 250
+    vonken:
+      name: "<#F1C40F>Bliksemvonken"
+      particle: ELECTRIC_SPARK
+      icon: LIGHTNING_ROD
+      price: 300
+    bloed:
+      name: "<#B22222>Karmijnspoor"
+      particle: DUST
+      color: "#B22222"
+      icon: REDSTONE
+      price: 350
+    goud:
+      name: "<#D4A017>Gouden Sterren"
+      particle: TOTEM_OF_UNDYING
+      icon: GOLD_NUGGET
+      price: 450
+    regenboog:
+      name: "<rainbow>Regenboogspoor</rainbow>"
+      particle: RAINBOW
+      icon: SPECTRAL_ARROW
+      price: 650
+  kill-effects:
+    bliksem:
+      name: "<#F1C40F>Bliksemstorm"
+      effect: LIGHTNING_BURST
+      icon: LIGHTNING_ROD
+      price: 300
+    harten:
+      name: "<#FF5555>Harten-explosie"
+      effect: HEARTS
+      icon: POPPY
+      price: 250
+    zielen:
+      name: "<#00CED1>Zielenvlammen"
+      effect: SOUL_FLAME
+      icon: SOUL_LANTERN
+      price: 350
+    goud:
+      name: "<#D4A017>Gouden Regen"
+      effect: GOLD_BURST
+      icon: GOLD_BLOCK
+      price: 450
+    draak:
+      name: "<#9B59B6>Drakenadem"
+      effect: DRAGON_BREATH
+      icon: DRAGON_BREATH
+      price: 600
+  win-effects:
+    vuurwerk:
+      name: "<#E74C3C>Koninklijk Vuurwerk"
+      effect: ROYAL_FIREWORKS
+      icon: FIREWORK_ROCKET
+      price: 350
+    goudregen:
+      name: "<#D4A017>Gouden Kroonregen"
+      effect: GOLD_RAIN
+      icon: GOLDEN_APPLE
+      price: 500
+    regenboog:
+      name: "<rainbow>Regenboog-aura</rainbow>"
+      effect: RAINBOW_RING
+      icon: BEACON
+      price: 750
+  # Extra Lobby Shop categorieën: Armor Trim Patronen (voor Kingdom-harnas), Kill Geluiden & Kill Berichten
+  trim-patterns:
+    sentry:
+      name: "<gray>Wachter-patroon (Sentry)"
+      pattern: SENTRY
+      icon: SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 0
+    rib:
+      name: "<#E74C3C>Rib-patroon"
+      pattern: RIB
+      icon: RIB_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 250
+    dune:
+      name: "<#F1C40F>Duin-patroon"
+      pattern: DUNE
+      icon: DUNE_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 250
+    eye:
+      name: "<#2ECC71>Oog-patroon"
+      pattern: EYE
+      icon: EYE_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 350
+    spire:
+      name: "<#9B59B6>Toren-patroon (Spire)"
+      pattern: SPIRE
+      icon: SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 450
+    ward:
+      name: "<#00CED1>Bewaker-patroon (Ward)"
+      pattern: WARD
+      icon: WARD_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 500
+    vex:
+      name: "<#7FB3D5>Vex-patroon"
+      pattern: VEX
+      icon: VEX_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 550
+    silence:
+      name: "<#D4A017><bold>Stilte-patroon (Silence)</bold>"
+      pattern: SILENCE
+      icon: SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE
+      price: 800
+  kill-sounds:
+    klok:
+      name: "<gold>Toernooiklok"
+      sound: "minecraft:block.bell.use"
+      icon: BELL
+      price: 150
+    aambeeld:
+      name: "<gray>Aambeeldslag"
+      sound: "minecraft:block.anvil.land"
+      icon: ANVIL
+      price: 200
+    wolf:
+      name: "<white>Wolvengehuil"
+      sound: "minecraft:entity.wolf.howl"
+      icon: BONE
+      price: 250
+    wither:
+      name: "<dark_gray>Wither-kreet"
+      sound: "minecraft:entity.wither.spawn"
+      icon: WITHER_SKELETON_SKULL
+      price: 400
+    draak:
+      name: "<#9B59B6>Drakenbrul"
+      sound: "minecraft:entity.ender_dragon.growl"
+      icon: DRAGON_HEAD
+      price: 500
+  kill-messages:
+    ridder:
+      name: "<#C0C0C0>Ridderlijk"
+      message: "<primary><victim></primary> <parchment>werd eervol verslagen in een duel door <primary><killer></primary>. Nog <primary><remaining></primary> over."
+      icon: IRON_SWORD
+      price: 250
+    piraat:
+      name: "<#E67E22>Piraat"
+      message: "<primary><victim></primary> <parchment>liep over de plank door <primary><killer></primary>! Nog <primary><remaining></primary> over."
+      icon: SPYGLASS
+      price: 300
+    schaduw:
+      name: "<#7F7F7F>Sluipmoordenaar"
+      message: "<primary><victim></primary> <parchment>verdween in de schaduwen door <primary><killer></primary>. Nog <primary><remaining></primary> over."
+      icon: COAL
+      price: 350
+    draak:
+      name: "<#B22222>Drakenjager"
+      message: "<primary><victim></primary> <parchment>werd tot as verbrand door <primary><killer></primary>! Nog <primary><remaining></primary> over."
+      icon: BLAZE_POWDER
+      price: 450
+
+# --- Automatisch Wekelijks Toernooi ---
+# Start elke week automatisch op het ingestelde tijdstip met een vaste gamestyle en extra beloningen.
+weekly-tournament:
+  enabled: true
+  # Dag van de week: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+  day: SATURDAY
+  # Tijdstip in 24-uurs formaat (HH:mm)
+  time: "19:00"
+  timezone: "Europe/Amsterdam"
+  # Gamestyle: normaal, kingdom, mania of empire_vs_kingdom
+  gamestyle: empire_vs_kingdom
+  # Vaste arena (leeg = kiest automatisch de grootste beschikbare geopende arena)
+  arena: ""
+  # Minuten vooraf waarop de hele server een melding krijgt
+  announce-minutes: [60, 30, 15, 5, 1]
+  # Inschrijftijd in seconden voordat het weektoernooi automatisch start
+  registration-seconds: 120
+  # Minimaal aantal spelers om het weektoernooi door te laten gaan
+  min-players: 4
+  rewards:
+    win:
+      points: 200
+      coins: 500
+      money: 1000
+      commands: []
+    participation:
+      points: 25
+      coins: 50
+      money: 50
+      commands: []

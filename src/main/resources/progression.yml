@@ -1,0 +1,209 @@
+# ============================================================
+#  ⚔ KingdomToernooi - Progressie, Kroonpas, Prestaties,
+#    Premies, Kingdom Mastery, Dubbel Weekend & Mystery Crate
+#  Na aanpassen: /toernooi reload
+# ============================================================
+
+levels:
+  enabled: true
+  max-level: 100
+  max-prestige: 5
+  # XP nodig voor level L = base-xp + (L - 1) * xp-per-level
+  base-xp: 100
+  xp-per-level: 40
+  # Permanente extra Coins-bonus per Prestige-ster (in procenten)
+  prestige-coin-bonus-percent: 5
+  xp-rewards:
+    game: 15
+    kill: 25
+    win: 100
+    top3: 40
+    chest: 2
+    first-blood: 35
+  # Extra beloning elke 5 levels (en sleutel elke 10 levels)
+  milestone-coins: 100
+  milestone-points: 50
+
+# Gratis Seizoens-Battle Pass (Kroonpas, /pas) — 30 tiers per maand
+battle-pass:
+  enabled: true
+  tiers: 30
+  xp-per-tier: 250
+
+# Dubbel Coins & XP Weekend
+double-weekend:
+  enabled: true
+  start-day: FRIDAY
+  start-time: "18:00"
+  end-day: SUNDAY
+  end-time: "23:59"
+  timezone: "Europe/Amsterdam"
+  coin-multiplier: 2.0
+  xp-multiplier: 2.0
+
+# In-game Premies (Bounties) op kill-streaks & /premie
+bounties:
+  enabled: true
+  streak-start: 3
+  base-coins: 50
+  per-kill-coins: 25
+  max-coins: 300
+  min-manual-coins: 25
+
+# Persoonlijke Kingdom Mastery & Wekelijkse Kingdom Oorlog
+kingdom-mastery:
+  enabled: true
+  xp-game: 20
+  xp-kill: 15
+  xp-win: 80
+  tiers:
+    - { name: "<#CD7F32>Brons", xp: 100, coins: 75 }
+    - { name: "<#C0C0C0>Zilver", xp: 300, coins: 150 }
+    - { name: "<#D4A017>Goud", xp: 750, coins: 300 }
+    - { name: "<#55FFFF>Diamant", xp: 1500, coins: 500 }
+    - { name: "<#AA00AA><bold>Meester</bold>", xp: 3000, coins: 1000 }
+
+# Lobby Mystery Crate (/crate & fysieke kist via /toernooi crate zet)
+crate:
+  enabled: true
+  duplicate-refund-coins: 150
+  rewards:
+    - { id: coins_small, name: "<gold>100 Coins", type: COINS, amount: 100, icon: GOLD_NUGGET, weight: 30 }
+    - { id: coins_medium, name: "<gold>250 Coins", type: COINS, amount: 250, icon: GOLD_INGOT, weight: 18 }
+    - { id: coins_big, name: "<gold><bold>500 Coins</bold>", type: COINS, amount: 500, icon: GOLD_BLOCK, weight: 6 }
+    - { id: points_pack, name: "<primary>150 Strijdpunten", type: POINTS, amount: 150, icon: EXPERIENCE_BOTTLE, weight: 18 }
+    - { id: booster_30, name: "<aqua>2x Coins Booster (30 min)", type: BOOSTER, amount: 30, icon: BLAZE_POWDER, weight: 12 }
+    - { id: cosmetic_random, name: "<light_purple><bold>Willekeurige Cosmetic!</bold>", type: COSMETIC, amount: 1, icon: NETHER_STAR, weight: 16 }
+
+# Prestaties / Achievements (/prestaties)
+achievements:
+  enabled: true
+  list:
+    first_blood:
+      name: "<accent>Eerste Bloed"
+      description: "<gray>Pak 1 keer First Blood in een toernooi."
+      type: FIRST_BLOOD
+      goal: 1
+      coins: 75
+      xp: 100
+      icon: IRON_SWORD
+    slachter_1:
+      name: "<accent>Slachter I"
+      description: "<gray>Maak in totaal 25 kills."
+      type: KILLS
+      goal: 25
+      coins: 150
+      xp: 150
+      icon: STONE_SWORD
+    slachter_2:
+      name: "<accent>Slachter II"
+      description: "<gray>Maak in totaal 150 kills."
+      type: KILLS
+      goal: 150
+      coins: 400
+      xp: 350
+      icon: IRON_SWORD
+    slachter_3:
+      name: "<accent><bold>Slachter III</bold>"
+      description: "<gray>Maak in totaal 500 kills."
+      type: KILLS
+      goal: 500
+      coins: 1000
+      xp: 800
+      icon: DIAMOND_SWORD
+    scherpschutter:
+      name: "<#2ECC71>Scherpschutter"
+      description: "<gray>Maak 10 kills met een boog."
+      type: BOW_KILLS
+      goal: 10
+      coins: 200
+      xp: 200
+      icon: BOW
+    schattenjager_1:
+      name: "<primary>Schattenjager I"
+      description: "<gray>Open in totaal 100 kisten."
+      type: CHESTS
+      goal: 100
+      coins: 120
+      xp: 120
+      icon: CHEST
+    schattenjager_2:
+      name: "<primary>Schattenjager II"
+      description: "<gray>Open in totaal 500 kisten."
+      type: CHESTS
+      goal: 500
+      coins: 350
+      xp: 300
+      icon: ENDER_CHEST
+    gastmaal_koning:
+      name: "<gold>Koning van het Gastmaal"
+      description: "<gray>Open 15 kisten van het Koninklijk Gastmaal."
+      type: FEAST_CHESTS
+      goal: 15
+      coins: 250
+      xp: 250
+      icon: GOLDEN_APPLE
+    veteraan_1:
+      name: "<#C0C0C0>Veteraan I"
+      description: "<gray>Speel 10 toernooien."
+      type: GAMES
+      goal: 10
+      coins: 100
+      xp: 120
+      icon: LEATHER_HELMET
+    veteraan_2:
+      name: "<#D4A017>Veteraan II"
+      description: "<gray>Speel 50 toernooien."
+      type: GAMES
+      goal: 50
+      coins: 350
+      xp: 350
+      icon: GOLDEN_HELMET
+    onaantastbaar:
+      name: "<gold><bold>Onaantastbaar</bold>"
+      description: "<gray>Maak minstens 5 kills in één toernooi."
+      type: KILL_STREAK
+      goal: 5
+      coins: 300
+      xp: 300
+      icon: NETHER_STAR
+    clutch_held:
+      name: "<red>Clutch Held"
+      description: "<gray>Maak 3 kills terwijl je onder de 3 hartjes zit."
+      type: CLUTCH_KILL
+      goal: 3
+      coins: 250
+      xp: 250
+      icon: TOTEM_OF_UNDYING
+    premiejager:
+      name: "<gold>Premiejager"
+      description: "<gray>Incasseer 5 kill-streak premies."
+      type: SHUTDOWN
+      goal: 5
+      coins: 250
+      xp: 250
+      icon: CROSSBOW
+    special_meester:
+      name: "<light_purple>Meester der Artefacten"
+      description: "<gray>Gebruik 25 speciale items in toernooien."
+      type: SPECIAL_USED
+      goal: 25
+      coins: 200
+      xp: 200
+      icon: GOAT_HORN
+    kampioen_1:
+      name: "<gold>Eerste Kroon"
+      description: "<gray>Win je allereerste toernooi."
+      type: WINS
+      goal: 1
+      coins: 150
+      xp: 150
+      icon: GOLDEN_HELMET
+    kampioen_2:
+      name: "<gold><bold>Kroonverzamelaar</bold>"
+      description: "<gray>Win 10 toernooien."
+      type: WINS
+      goal: 10
+      coins: 600
+      xp: 500
+      icon: BEACON

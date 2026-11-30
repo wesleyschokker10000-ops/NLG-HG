@@ -1,0 +1,131 @@
+# ============================================================
+#  ⚔ KingdomToernooi - Kingdoms
+#
+#  Alle kingdoms met hun naam, exacte chat/tab-prefix, kleur,
+#  banner-icoon, armor trim en omschrijving.
+#  Na aanpassen: /toernooi reload
+# ============================================================
+
+kingdoms:
+  enabled: true
+  # SOLO = ieder voor zich (met kingdom-prefix en eerlijke verdeling)
+  # KINGDOMSTRIJD = kingdoms vormen teams, geen friendly fire, het laatste kingdom wint
+  mode: SOLO
+  # Eerlijke verdeling: bij de start van elk toernooi worden spelers eerlijk
+  # over de actieve kingdoms verdeeld zodat het verschil nooit groter is dan max-difference.
+  fair-balance: true
+  # Maximaal verschil in aantal spelers tussen het grootste en kleinste actieve kingdom
+  max-difference: 1
+  list:
+    empire:
+      name: "<dark_red>EMPIRE"
+      prefix: "<gray>[<dark_red>EMPIRE<gray>]"
+      color: "red"
+      icon: RED_BANNER
+      trim: REDSTONE
+      lore:
+        - "<gray>Strijd voor de eer van het Empire."
+    grondor:
+      name: "<green>Grondor"
+      prefix: "<gray>[<green>Grondor<gray>]"
+      color: "green"
+      icon: LIME_BANNER
+      trim: EMERALD
+      lore:
+        - "<gray>Strijd voor de eer van Grondor."
+    cali:
+      name: "<red>Cali"
+      prefix: "<gray>[<red>Cali<gray>]"
+      color: "red"
+      icon: RED_BANNER
+      trim: REDSTONE
+      lore:
+        - "<gray>Strijd voor de eer van Cali."
+    zaqra:
+      name: "<yellow>Zaq<dark_gray>ra"
+      prefix: "<gray>[<yellow>Zaq<dark_gray>ra<gray>]"
+      color: "yellow"
+      icon: YELLOW_BANNER
+      trim: GOLD
+      lore:
+        - "<gray>Strijd voor de eer van Zaqra."
+    isla:
+      name: "<dark_aqua>Isla del Loco"
+      prefix: "<gray>[<dark_aqua>Isla del Loco<gray>]"
+      color: "dark_aqua"
+      icon: CYAN_BANNER
+      trim: LAPIS
+      lore:
+        - "<gray>Strijd voor de eer van Isla del Loco."
+    jenava:
+      name: "<gold>Jen<black>ava"
+      prefix: "<gray>[<gold>Jen<black>ava<gray>]"
+      color: "gold"
+      icon: ORANGE_BANNER
+      trim: GOLD
+      lore:
+        - "<gray>Strijd voor de eer van Jenava."
+    kanta:
+      name: "<dark_green>Kanta"
+      prefix: "<gray>[<dark_green>Kanta<gray>]"
+      color: "dark_green"
+      icon: GREEN_BANNER
+      trim: EMERALD
+      lore:
+        - "<gray>Strijd voor de eer van Kanta."
+    tharios:
+      name: "<blue>Tharios"
+      prefix: "<gray>[<blue>Tharios<gray>]"
+      color: "blue"
+      icon: BLUE_BANNER
+      trim: LAPIS
+      lore:
+        - "<gray>Strijd voor de eer van Tharios."
+    eo:
+      name: "<dark_purple>EO"
+      prefix: "<gray>[<dark_purple>EO<gray>]"
+      color: "dark_purple"
+      icon: PURPLE_BANNER
+      trim: AMETHYST
+      lore:
+        - "<gray>Strijd voor de eer van EO."
+    hyrdisti:
+      name: "<white>Hyrdisti"
+      prefix: "<gray>[<white>Hyrdisti<gray>]"
+      color: "white"
+      icon: WHITE_BANNER
+      trim: QUARTZ
+      lore:
+        - "<gray>Strijd voor de eer van Hyrdisti."
+    piglands:
+      name: "<dark_red>Piglands"
+      prefix: "<gray>[<dark_red>Piglands<gray>]"
+      color: "dark_red"
+      icon: RED_BANNER
+      trim: REDSTONE
+      lore:
+        - "<gray>Strijd voor de eer van Piglands."
+    freljon:
+      name: "<#55FFFF>Freljon"
+      prefix: "<#AAAAAA>[<#55FFFF>Freljon<#AAAAAA>]"
+      color: "#55FFFF"
+      icon: LIGHT_BLUE_BANNER
+      trim: DIAMOND
+      lore:
+        - "<gray>Strijd voor de eer van Freljon."
+    loan:
+      name: "<dark_gray>The Loan"
+      prefix: "<gray>[<dark_gray>The Loan<gray>]"
+      color: "dark_gray"
+      icon: GRAY_BANNER
+      trim: NETHERITE
+      lore:
+        - "<gray>Strijd voor de eer van The Loan."
+    kazaar:
+      name: "<dark_gray>Kazaar"
+      prefix: "<gray>[<dark_gray>Kazaar<gray>]"
+      color: "dark_gray"
+      icon: GRAY_BANNER
+      trim: NETHERITE
+      lore:
+        - "<gray>Strijd voor de eer van Kazaar."

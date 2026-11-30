@@ -1,0 +1,20 @@
+# ============================================================
+#  ⚔ KingdomToernooi - Rangen (Ranks)
+#
+#  Rangen op basis van gewonnen toernooien (kronen).
+#  Beschikbaar als %toernooi_rank% en %toernooi_rank_plain%
+#  en getoond op het Lobby Scoreboard en in /toernooi stats.
+#  Na aanpassen: /toernooi reload
+# ============================================================
+
+ranks:
+  - wins: 0
+    title: "<gray>Schildknaap"
+  - wins: 3
+    title: "<#C0C0C0>Ridder"
+  - wins: 10
+    title: "<#CD7F32>Baron"
+  - wins: 25
+    title: "<#D4A017>Hertog"
+  - wins: 50
+    title: "<#D4A017><bold>Kampioen</bold>"

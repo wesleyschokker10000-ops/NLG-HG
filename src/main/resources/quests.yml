@@ -1,0 +1,296 @@
+# ============================================================
+#  ⚔ KingdomToernooi - Dagelijkse & Wekelijkse Opdrachten
+#
+#  Types:
+#    KILLS, BOW_KILLS, FIRST_BLOOD, CLUTCH_KILL, SHUTDOWN,
+#    DAMAGE_DEALT, SURVIVE_MINUTES, TOP_3, WINS, GAMES,
+#    CHESTS, FEAST_CHESTS, AIRDROPS, LUCKY_BLOCKS, DEATHMATCH,
+#    KILL_STREAK, KINGDOM_WIN, GAMESTYLE_PLAY, GAMESTYLE_WIN,
+#    SPECIAL_USED, PARTY_PLAY, PARTY_WIN
+#  Na aanpassen: /toernooi reload
+# ============================================================
+
+quests:
+  enabled: true
+  daily-count: 3
+  weekly-count: 3
+  # Eerste daily reroll per dag is gratis; daarna kost omruilen zoveel Coins
+  reroll-cost: 50
+  # Extra beloning zodra ALLE dagelijkse opdrachten klaar zijn
+  daily-bonus:
+    coins: 100
+    points: 50
+    xp: 100
+    keys: 0
+  # Extra beloning zodra ALLE wekelijkse opdrachten klaar zijn
+  weekly-bonus:
+    coins: 400
+    points: 200
+    xp: 400
+    keys: 1
+  daily:
+    kills:
+      type: KILLS
+      goal: 3
+      points: 30
+      coins: 40
+      xp: 60
+      name: "<primary>Maak <goal> kills"
+    bow_kills:
+      type: BOW_KILLS
+      goal: 2
+      points: 35
+      coins: 50
+      xp: 70
+      name: "<primary>Maak <goal> boog-kills"
+    first_blood:
+      type: FIRST_BLOOD
+      goal: 1
+      points: 40
+      coins: 60
+      xp: 75
+      name: "<primary>Pak First Blood"
+    damage:
+      type: DAMAGE_DEALT
+      goal: 150
+      points: 25
+      coins: 35
+      xp: 50
+      name: "<primary>Deel <goal> schade uit"
+    survive:
+      type: SURVIVE_MINUTES
+      goal: 10
+      points: 25
+      coins: 35
+      xp: 50
+      name: "<primary>Overleef <goal> minuten"
+    top3:
+      type: TOP_3
+      goal: 2
+      points: 35
+      coins: 50
+      xp: 75
+      name: "<primary>Eindig <goal>x in de Top 3"
+    chests:
+      type: CHESTS
+      goal: 15
+      points: 20
+      coins: 30
+      xp: 45
+      name: "<primary>Open <goal> kisten"
+    feast:
+      type: FEAST_CHESTS
+      goal: 2
+      points: 35
+      coins: 50
+      xp: 65
+      name: "<primary>Open <goal> Gastmaal-kisten"
+    games:
+      type: GAMES
+      goal: 3
+      points: 20
+      coins: 35
+      xp: 50
+      name: "<primary>Speel <goal> toernooien"
+    airdrop:
+      type: AIRDROPS
+      goal: 1
+      points: 25
+      coins: 45
+      xp: 60
+      name: "<primary>Open een airdrop"
+    lucky:
+      type: LUCKY_BLOCKS
+      goal: 2
+      points: 20
+      coins: 35
+      xp: 50
+      name: "<primary>Open <goal> gelukskisten"
+    special:
+      type: SPECIAL_USED
+      goal: 3
+      points: 25
+      coins: 40
+      xp: 55
+      name: "<primary>Gebruik <goal> speciale items"
+    clutch:
+      type: CLUTCH_KILL
+      goal: 1
+      points: 45
+      coins: 70
+      xp: 80
+      name: "<primary>Maak een clutch kill (< 3 hartjes)"
+    shutdown:
+      type: SHUTDOWN
+      goal: 1
+      points: 40
+      coins: 65
+      xp: 75
+      name: "<primary>Stop iemands kill-streak"
+    deathmatch:
+      type: DEATHMATCH
+      goal: 1
+      points: 30
+      coins: 45
+      xp: 60
+      name: "<primary>Haal het Laatste Duel"
+    win:
+      type: WINS
+      goal: 1
+      points: 50
+      coins: 75
+      xp: 100
+      name: "<primary>Win een toernooi"
+  weekly:
+    kills:
+      type: KILLS
+      goal: 25
+      points: 150
+      coins: 220
+      xp: 300
+      name: "<primary>Maak <goal> kills"
+    bow_kills:
+      type: BOW_KILLS
+      goal: 12
+      points: 160
+      coins: 240
+      xp: 320
+      name: "<primary>Maak <goal> boog-kills"
+    first_blood:
+      type: FIRST_BLOOD
+      goal: 5
+      points: 160
+      coins: 250
+      xp: 320
+      name: "<primary>Pak <goal>x First Blood"
+    damage:
+      type: DAMAGE_DEALT
+      goal: 1500
+      points: 130
+      coins: 200
+      xp: 260
+      name: "<primary>Deel <goal> schade uit"
+    survive:
+      type: SURVIVE_MINUTES
+      goal: 60
+      points: 130
+      coins: 200
+      xp: 260
+      name: "<primary>Overleef <goal> minuten"
+    top3:
+      type: TOP_3
+      goal: 8
+      points: 160
+      coins: 250
+      xp: 300
+      name: "<primary>Eindig <goal>x in de Top 3"
+    wins:
+      type: WINS
+      goal: 3
+      points: 200
+      coins: 300
+      xp: 400
+      name: "<primary>Win <goal> toernooien"
+    games:
+      type: GAMES
+      goal: 15
+      points: 100
+      coins: 180
+      xp: 240
+      name: "<primary>Speel <goal> toernooien"
+    streak:
+      type: KILL_STREAK
+      goal: 4
+      points: 140
+      coins: 220
+      xp: 280
+      name: "<primary>Maak <goal> kills in één toernooi"
+    airdrops:
+      type: AIRDROPS
+      goal: 5
+      points: 120
+      coins: 200
+      xp: 250
+      name: "<primary>Open <goal> airdrops"
+    feast:
+      type: FEAST_CHESTS
+      goal: 12
+      points: 130
+      coins: 200
+      xp: 260
+      name: "<primary>Open <goal> Gastmaal-kisten"
+    chests:
+      type: CHESTS
+      goal: 100
+      points: 100
+      coins: 180
+      xp: 240
+      name: "<primary>Open <goal> kisten"
+    specials:
+      type: SPECIAL_USED
+      goal: 20
+      points: 120
+      coins: 200
+      xp: 250
+      name: "<primary>Gebruik <goal> speciale items"
+    kingdom:
+      type: KINGDOM_WIN
+      goal: 2
+      points: 150
+      coins: 250
+      xp: 320
+      name: "<primary>Win <goal> keer voor je kingdom"
+    party:
+      type: PARTY_WIN
+      goal: 2
+      points: 160
+      coins: 260
+      xp: 320
+      name: "<primary>Win <goal>x samen met je party"
+
+# 7-dagen Daily Login Streak (/daily)
+daily-streak:
+  enabled: true
+  days:
+    - day: 1
+      coins: 25
+      points: 10
+      xp: 25
+      keys: 0
+      booster-minutes: 0
+    - day: 2
+      coins: 40
+      points: 15
+      xp: 35
+      keys: 0
+      booster-minutes: 0
+    - day: 3
+      coins: 60
+      points: 25
+      xp: 50
+      keys: 0
+      booster-minutes: 0
+    - day: 4
+      coins: 80
+      points: 30
+      xp: 65
+      keys: 0
+      booster-minutes: 0
+    - day: 5
+      coins: 100
+      points: 40
+      xp: 80
+      keys: 0
+      booster-minutes: 15
+    - day: 6
+      coins: 150
+      points: 60
+      xp: 100
+      keys: 0
+      booster-minutes: 0
+    - day: 7
+      coins: 300
+      points: 100
+      xp: 200
+      keys: 1
+      booster-minutes: 30
