@@ -407,12 +407,11 @@ Met PlaceholderAPI zijn deze beschikbaar voor chat-, tab- en scoreboardplugins:
 
 ## Zelf bouwen en testen
 
-Vereist: Java 21 (Gradle wordt automatisch gedownload via de wrapper).
+Vereist: Java 21 en Maven 3.9+.
 
 ```bash
-./gradlew build        # compileert, draait de tests en maakt de jar
-./gradlew shadowJar    # alleen de jar: build/libs/KingdomToernooi-1.0.0.jar
-./gradlew test         # alleen de tests
+mvn clean package      # compileert, draait de tests en maakt de shaded jar: target/KingdomToernooi-1.0.0.jar
+mvn test               # alleen de tests
 ```
 
 De tests (JUnit 5 + MockBukkit) dekken onder meer de gewogen loottrekking en het vullen van kisten, de fase-overgangen,

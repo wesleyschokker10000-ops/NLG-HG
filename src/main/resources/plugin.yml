@@ -1,5 +1,5 @@
 name: KingdomToernooi
-version: '${version}'
+version: '${project.version}'
 main: nl.kingdomserver.hungergames.KingdomToernooiPlugin
 api-version: '1.21.4'
 description: Het Toernooi van de Kroon - de Hunger Games van KingdomServer
